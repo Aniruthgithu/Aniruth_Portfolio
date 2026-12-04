@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Admin — Haris Aniruth</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem('aniruth-theme-choice'); } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var activeTheme = (savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : (prefersDark ? 'dark' : 'light');
+      root.setAttribute('data-theme', activeTheme);
+      root.classList.add(activeTheme === 'dark' ? 'theme-dark' : 'theme-light');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <div id="bubble-bg" class="bubble-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner container">
+      <div class="brand">
+        <a href="/" class="brand-link" aria-label="Back to Portfolio">
+          <span class="brand-name">Haris Aniruth</span><span class="accent-dot">.</span>
+        </a>
+        <span class="admin-header-badge">Admin Studio</span>
+      </div>
+
+      <div class="header-controls">
+        <a href="/" class="btn btn-surface btn-sm">View Site</a>
+        <div class="theme-switch-wrapper" role="group" aria-label="Theme selector">
+          <button type="button" class="theme-btn" id="theme-light-btn" aria-pressed="false" title="Switch to Light Theme">
+            <span>Light</span>
+          </button>
+          <button type="button" class="theme-btn" id="theme-dark-btn" aria-pressed="false" title="Switch to Dark Theme">
+            <span>Dark</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content admin-main">
+    <!-- Login View -->
+    <section id="admin-login-view" class="admin-login-section">
+      <div class="container">
+        <div class="card admin-login-card">
+          <div class="badge-pill">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Protected Portfolio Manager
+          </div>
+          <h1 class="admin-login-title">Admin Sign In</h1>
+          <p class="admin-login-desc">
+            Enter your admin password to manage portfolio content, GitHub/LinkedIn links, music settings, projects, achievements, and gallery photos.
+          </p>
+
+          <form id="admin-login-form" class="admin-login-form" novalidate autocomplete="off">
+            <div class="form-group">
+              <label for="admin-password" class="form-label">Admin Password</label>
+              <input
+                type="text"
+                id="admin-password"
+                name="admin-password"
+                class="form-input admin-password-input"
+                placeholder="Enter password..."
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                required
+              >
+              <p class="field-hint">
+                Characters mask automatically — only the character you just typed is briefly visible.
+              </p>
+            </div>
+
+            <button type="submit" class="btn btn-primary admin-login-btn" id="admin-login-btn">
+              Unlock Admin Dashboard
+            </button>
+
+            <div class="form-status" id="login-status" role="alert" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="admin-dashboard-view" class="admin-dashboard-section" hidden>
+      <div class="container">
+        <!-- Top Action Bar -->
+        <div class="card admin-toolbar">
+          <div class="admin-toolbar-info">
+            <h1 class="admin-dash-title">Portfolio Content Manager</h1>
+            <div class="storage-pill" id="storage-status-pill">
+              <span class="storage-dot" aria-hidden="true"></span>
+              <span id="storage-status-text">Checking storage backend...</span>
+            </div>
+          </div>
+
+          <div class="admin-toolbar-actions">
+            <span class="unsaved-badge" id="unsaved-badge" hidden>Unsaved changes</span>
+            <button type="button" class="btn btn-surface btn-sm" id="btn-reload-data">Reload</button>
+            <button type="button" class="btn btn-surface btn-sm" id="btn-download-json">Export JSON</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-save-all">Save Changes</button>
+            <button type="button" class="btn btn-surface btn-sm" id="btn-logout">Logout</button>
+          </div>
+        </div>
+
+        <div class="admin-setup-banner card" id="vercel-setup-banner" hidden>
+          <div>
+            <strong>GitHub Memory setup needed for Vercel persistence:</strong>
+            In Vercel Project Settings → Environment Variables, add <code>GITHUB_TOKEN</code> (a GitHub Personal Access Token with <code>Contents: Read &amp; Write</code> on this repo), then redeploy. Until then, you can still edit and use <strong>Export JSON</strong> to commit <code>data/portfolio.json</code>.
+          </div>
+        </div>
+
+        <div class="form-status admin-global-status" id="admin-save-status" role="status" aria-live="polite"></div>
+
+        <!-- Tabs + Editor Grid -->
+        <div class="admin-workspace">
+          <nav class="card admin-tabs" id="admin-tabs" aria-label="Content Sections">
+            <button type="button" class="admin-tab active" data-tab="profile">Profile &amp; Links</button>
+            <button type="button" class="admin-tab" data-tab="resume">Resume</button>
+            <button type="button" class="admin-tab" data-tab="music">Music</button>
+            <button type="button" class="admin-tab" data-tab="about">About &amp; Stats</button>
+            <button type="button" class="admin-tab" data-tab="experience">Experience</button>
+            <button type="button" class="admin-tab" data-tab="projects">Projects</button>
+            <button type="button" class="admin-tab" data-tab="achievements">Achievements</button>
+            <button type="button" class="admin-tab" data-tab="education">Education</button>
+            <button type="button" class="admin-tab" data-tab="gallery">Gallery</button>
+            <button type="button" class="admin-tab" data-tab="contact">Contact</button>
+            <button type="button" class="admin-tab" data-tab="raw">Raw JSON</button>
+          </nav>
+
+          <div class="admin-editor-pane card" id="admin-editor-pane">
+            <!-- Rendered dynamically by admin.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "h-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Haris Aniruth personal portfolio with music toggle and admin CMS backed by SQLite (local) and GitHub Memory (Vercel).",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

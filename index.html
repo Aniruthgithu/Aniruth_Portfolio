@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <!-- Site-wide Animated Bubble Background -->
@@ -79,6 +79,13 @@
       </nav>
 
       <div class="header-controls">
+        <button type="button" class="music-toggle-btn" id="music-toggle-btn" aria-pressed="false" title="Toggle background music" aria-label="Play background music">
+          <span class="music-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="music-label" id="music-toggle-label">Music</span>
+        </button>
+
         <div class="theme-switch-wrapper" role="group" aria-label="Theme selector">
           <button type="button" class="theme-btn" id="theme-light-btn" aria-pressed="false" title="Switch to Light Theme">
             <svg class="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -131,20 +138,27 @@
               </svg>
               <span>Hire me</span>
             </a>
-            <a href="#projects" class="btn btn-surface">
+            <a href="#contact" class="btn btn-surface" id="hero-resume-btn">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="16 18 22 12 16 6"></polyline>
-                <polyline points="8 6 2 12 8 18"></polyline>
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span>View Projects</span>
+              <span>Download Resume</span>
             </a>
-            <a href="https://www.linkedin.com/in/aniruth17/" target="_blank" rel="noopener noreferrer" class="btn btn-surface">
+            <a href="https://www.linkedin.com/in/aniruth17/" target="_blank" rel="noopener noreferrer" class="btn btn-surface" id="hero-linkedin-btn">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                 <rect x="2" y="9" width="4" height="12"></rect>
                 <circle cx="4" cy="4" r="2"></circle>
               </svg>
               <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/Aniruthgithu" target="_blank" rel="noopener noreferrer" class="btn btn-surface" id="hero-github-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+              <span>GitHub</span>
             </a>
           </div>
         </div>
@@ -153,7 +167,7 @@
           <div class="photo-frame">
             <div class="photo-inner">
               <!-- Portrait photo with graceful monogram fallback -->
-              <img src="photo.jpg" alt="Haris Aniruth — Portrait" class="photo-img" id="profile-img" onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';">
+              <img src="assets/images/photo.jpg" alt="Haris Aniruth — Portrait" class="photo-img" id="profile-img" onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';">
               <div class="photo-placeholder" id="photo-fallback">
                 <span class="photo-monogram-ring" aria-hidden="true">
                   <span class="photo-letter">HA</span>
@@ -184,7 +198,7 @@
           <p class="about-text">
             Outside class, I serve as Joint Secretary of the BRIGITZ Association of IT, organizing department events and technical challenges. Alongside my teammates, I've won 1st Prize at the Dream2Reality Idea Competition and built solutions for BYTATHON 2026, YUKTHI National Hackathon 2026, MSME Hackathon 6.0, Hackathon 360° 4.0, CapeXtreme, and Smart India Hackathon (2025 &amp; 2026).
           </p>
-          <div class="chips-group">
+          <div class="chips-group" id="about-skills-chips">
             <span class="chip">Java</span>
             <span class="chip">Java Spring &amp; Security</span>
             <span class="chip">AI-Powered Apps</span>
@@ -196,6 +210,22 @@
             <span class="chip">Cybersecurity Basics</span>
             <span class="chip">Git &amp; Version Control</span>
             <span class="chip">Figma · Canva</span>
+          </div>
+          <div class="about-actions">
+            <a href="https://www.linkedin.com/in/aniruth17/" target="_blank" rel="noopener noreferrer" class="btn btn-surface" id="about-linkedin-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/Aniruthgithu" target="_blank" rel="noopener noreferrer" class="btn btn-surface" id="about-github-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+              <span>GitHub</span>
+            </a>
           </div>
         </div>
 
@@ -994,43 +1024,43 @@
         </div>
 
         <div class="gallery-grid reveal-stagger">
-          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-18.jpg" data-lightbox-title="Dream2Reality 2026 — 1st Prize" data-lightbox-caption="Winning 1st Prize on stage at St. Xavier's Catholic College of Engineering (24 Sep 2026)" aria-label="View photo: Dream2Reality 2026 1st Prize">
-            <img src="gallery/gallery-18.jpg" alt="Haris Aniruth and teammates receiving 1st Prize on stage at the Dream2Reality Idea Competition" loading="lazy">
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="assets/images/gallery/gallery-18.jpg" data-lightbox-title="Dream2Reality 2026 — 1st Prize" data-lightbox-caption="Winning 1st Prize on stage at St. Xavier's Catholic College of Engineering (24 Sep 2026)" aria-label="View photo: Dream2Reality 2026 1st Prize">
+            <img src="assets/images/gallery/gallery-18.jpg" alt="Haris Aniruth and teammates receiving 1st Prize on stage at the Dream2Reality Idea Competition" loading="lazy">
             <figcaption class="gallery-caption">Dream2Reality 1st Prize · Sep 2026</figcaption>
           </figure>
 
-          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-17.jpg" data-lightbox-title="Dream2Reality Pitch &amp; Review" data-lightbox-caption="Presenting our product idea and prototype with teammates at SXCCE (24 Sep 2026)" aria-label="View photo: Dream2Reality Pitch and Review">
-            <img src="gallery/gallery-17.jpg" alt="Haris Aniruth and teammates pitching their prototype at St. Xavier's Catholic College of Engineering" loading="lazy">
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="assets/images/gallery/gallery-17.jpg" data-lightbox-title="Dream2Reality Pitch &amp; Review" data-lightbox-caption="Presenting our product idea and prototype with teammates at SXCCE (24 Sep 2026)" aria-label="View photo: Dream2Reality Pitch and Review">
+            <img src="assets/images/gallery/gallery-17.jpg" alt="Haris Aniruth and teammates pitching their prototype at St. Xavier's Catholic College of Engineering" loading="lazy">
             <figcaption class="gallery-caption">Dream2Reality Pitch · Sep 2026</figcaption>
           </figure>
 
-          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-03.jpg" data-lightbox-title="Project Expo 2K26 — Emergency Shadow Network" data-lightbox-caption="Haris Aniruth and teammates presenting the Emergency Shadow Network at the IEEE Student Branch Project Expo" aria-label="View photo: Project Expo 2K26 Team Presentation">
-            <img src="gallery/gallery-03.jpg" alt="Haris Aniruth and teammates presenting Emergency Shadow Network dashboards on laptops at Project Expo 2K26" loading="lazy">
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="assets/images/gallery/gallery-03.jpg" data-lightbox-title="Project Expo 2K26 — Emergency Shadow Network" data-lightbox-caption="Haris Aniruth and teammates presenting the Emergency Shadow Network at the IEEE Student Branch Project Expo" aria-label="View photo: Project Expo 2K26 Team Presentation">
+            <img src="assets/images/gallery/gallery-03.jpg" alt="Haris Aniruth and teammates presenting Emergency Shadow Network dashboards on laptops at Project Expo 2K26" loading="lazy">
             <figcaption class="gallery-caption">Project Expo 2K26 Team</figcaption>
           </figure>
 
-          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-04.jpg" data-lightbox-title="EIT Internship &amp; Mentor Session" data-lightbox-caption="With Mr. Rafiq Ahamed, CEO of Ethical Intelligent Technologies LLP, and teammates" aria-label="View photo: EIT Internship and Mentor Session">
-            <img src="gallery/gallery-04.jpg" alt="Haris Aniruth with mentor Mr. Rafiq Ahamed and teammates during the Ethical Intelligent Technologies LLP internship" loading="lazy">
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="assets/images/gallery/gallery-04.jpg" data-lightbox-title="EIT Internship &amp; Mentor Session" data-lightbox-caption="With Mr. Rafiq Ahamed, CEO of Ethical Intelligent Technologies LLP, and teammates" aria-label="View photo: EIT Internship and Mentor Session">
+            <img src="assets/images/gallery/gallery-04.jpg" alt="Haris Aniruth with mentor Mr. Rafiq Ahamed and teammates during the Ethical Intelligent Technologies LLP internship" loading="lazy">
             <figcaption class="gallery-caption">EIT Internship · Mentor</figcaption>
           </figure>
 
-          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-05.jpg" data-lightbox-title="BRIGITZ Association of IT" data-lightbox-caption="BRIGITZ Department of Information Technology office bearers with faculty and guests at SXCCE" aria-label="View photo: BRIGITZ Association of IT">
-            <img src="gallery/gallery-05.jpg" alt="BRIGITZ Association of IT office bearers including Haris Aniruth with faculty on stage at SXCCE" loading="lazy">
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="assets/images/gallery/gallery-05.jpg" data-lightbox-title="BRIGITZ Association of IT" data-lightbox-caption="BRIGITZ Department of Information Technology office bearers with faculty and guests at SXCCE" aria-label="View photo: BRIGITZ Association of IT">
+            <img src="assets/images/gallery/gallery-05.jpg" alt="BRIGITZ Association of IT office bearers including Haris Aniruth with faculty on stage at SXCCE" loading="lazy">
             <figcaption class="gallery-caption">BRIGITZ · Dept. of IT</figcaption>
           </figure>
 
-          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-16.jpg" data-lightbox-title="Hackathon Team Sprint" data-lightbox-caption="Collaborating around laptops during a 24-hour hackathon build sprint" aria-label="View photo: Hackathon Team Sprint">
-            <img src="gallery/gallery-16.jpg" alt="Haris Aniruth collaborating with teammates around laptops during a live hackathon sprint" loading="lazy">
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="assets/images/gallery/gallery-16.jpg" data-lightbox-title="Hackathon Team Sprint" data-lightbox-caption="Collaborating around laptops during a 24-hour hackathon build sprint" aria-label="View photo: Hackathon Team Sprint">
+            <img src="assets/images/gallery/gallery-16.jpg" alt="Haris Aniruth collaborating with teammates around laptops during a live hackathon sprint" loading="lazy">
             <figcaption class="gallery-caption">Hackathon Team Sprint</figcaption>
           </figure>
 
-          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-14.jpg" data-lightbox-title="Smart Home IoT Prototype" data-lightbox-caption="Wiring sensors and servo actuators for the IEEE SSCS Arduino Proficiency Challenge Smart Home model" aria-label="View photo: Smart Home IoT Prototype">
-            <img src="gallery/gallery-14.jpg" alt="Wiring sensors and servo motors for the Smart Home Automation IoT prototype" loading="lazy">
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="assets/images/gallery/gallery-14.jpg" data-lightbox-title="Smart Home IoT Prototype" data-lightbox-caption="Wiring sensors and servo actuators for the IEEE SSCS Arduino Proficiency Challenge Smart Home model" aria-label="View photo: Smart Home IoT Prototype">
+            <img src="assets/images/gallery/gallery-14.jpg" alt="Wiring sensors and servo motors for the Smart Home Automation IoT prototype" loading="lazy">
             <figcaption class="gallery-caption">Smart Home IoT Build</figcaption>
           </figure>
 
-          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-15.jpg" data-lightbox-title="BRIGITZ 3rd Installation Ceremony" data-lightbox-caption="Department of Information Technology BRIGITZ 3rd Installation Ceremony on stage at SXCCE" aria-label="View photo: BRIGITZ 3rd Installation Ceremony">
-            <img src="gallery/gallery-15.jpg" alt="BRIGITZ 3rd Installation Ceremony on stage at St. Xavier's Catholic College of Engineering" loading="lazy">
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="assets/images/gallery/gallery-15.jpg" data-lightbox-title="BRIGITZ 3rd Installation Ceremony" data-lightbox-caption="Department of Information Technology BRIGITZ 3rd Installation Ceremony on stage at SXCCE" aria-label="View photo: BRIGITZ 3rd Installation Ceremony">
+            <img src="assets/images/gallery/gallery-15.jpg" alt="BRIGITZ 3rd Installation Ceremony on stage at St. Xavier's Catholic College of Engineering" loading="lazy">
             <figcaption class="gallery-caption">BRIGITZ Installation</figcaption>
           </figure>
         </div>
@@ -1091,10 +1121,14 @@
               I am open to Java backend development, AI-powered software projects, freelance collaborations, and software engineering internships.
             </p>
 
-            <div class="contact-details">
+            <div class="contact-details" id="contact-details">
               <div class="contact-item">
                 <span class="detail-label">LinkedIn:</span>
-                <a href="https://www.linkedin.com/in/aniruth17/" target="_blank" rel="noopener noreferrer" class="detail-val detail-link">linkedin.com/in/aniruth17</a>
+                <a href="https://www.linkedin.com/in/aniruth17/" target="_blank" rel="noopener noreferrer" class="detail-val detail-link" id="contact-linkedin-link">linkedin.com/in/aniruth17</a>
+              </div>
+              <div class="contact-item">
+                <span class="detail-label">GitHub:</span>
+                <a href="https://github.com/Aniruthgithu" target="_blank" rel="noopener noreferrer" class="detail-val detail-link" id="contact-github-link">github.com/Aniruthgithu</a>
               </div>
               <div class="contact-item">
                 <span class="detail-label">Roles:</span>
@@ -1155,15 +1189,19 @@
       <p class="footer-text">
         &copy; 2026 Haris Aniruth &middot; St. Xavier's Catholic College of Engineering
       </p>
-      <a href="#hero" class="back-to-top" aria-label="Back to top">
-        <span>Back to top</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="18 15 12 9 6 15"></polyline>
-        </svg>
-      </a>
+      <div class="footer-actions">
+        <a href="/admin" class="footer-admin-link" title="Open Portfolio Admin Panel">Admin</a>
+        <a href="#hero" class="back-to-top" aria-label="Back to top">
+          <span>Back to top</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </a>
+      </div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <audio id="bg-music-audio" src="assets/audio/theme.mp3" loop preload="none"></audio>
+  <script src="assets/js/script.js"></script>
 </body>
 </html>

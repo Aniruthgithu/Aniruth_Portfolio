@@ -10,20 +10,28 @@
  * - Hire Me scroll + focus and Contact Form clipboard copy + LinkedIn handoff
  */
 
-function bootstrapPortfolio() {
+async function bootstrapPortfolio() {
   initIntroSplash();
   initThemeSwitcher();
   initBubbleBackground();
+  initDetailModal();
+  initHireMeButton();
+  initResumeButton();
+  initContactForm();
+  initNavScrollSpy();
+
+  const data = await fetchPortfolioDataWithTimeout(1200);
+  if (data) {
+    applyPortfolioData(data);
+  }
+
+  initMusicPlayer(data && data.music ? data.music : null);
   initStatsMarquee();
   initScrollReveal();
   initStatCounters();
   initProjectFilters();
   initAchievementFilters();
-  initDetailModal();
-  initHireMeButton();
-  initContactForm();
   initPhotoHandler();
-  initNavScrollSpy();
 }
 
 if (document.readyState === 'loading') {
@@ -746,6 +754,14 @@ function initDetailModal() {
     titleEl.textContent = title;
     subtitleEl.textContent = caption;
     if (imageWrapEl && imageEl) {
+      imageEl.dataset.mf = '';
+      imageEl.onerror = () => {
+        const rawSrc = imageEl.getAttribute('src') || '';
+        if (!imageEl.dataset.mf && rawSrc.startsWith('assets/images/')) {
+          imageEl.dataset.mf = '1';
+          imageEl.src = `/api/media?path=${encodeURIComponent(rawSrc)}`;
+        }
+      };
       imageEl.src = src;
       imageEl.alt = imgAlt;
       imageWrapEl.hidden = false;
@@ -920,6 +936,19 @@ function initHireMeButton() {
   });
 }
 
+function initResumeButton() {
+  const btn = document.getElementById('hero-resume-btn');
+  if (!btn) return;
+
+  btn.addEventListener('click', (e) => {
+    const resumePath = (btn.dataset.resumePath || '').trim();
+    if (!resumePath) {
+      e.preventDefault();
+      window.alert('Resume is not uploaded yet. Upload your resume in Admin -> Resume.');
+    }
+  });
+}
+
 /* ==========================================================================
    8. Contact Form — Clipboard Copy + LinkedIn Direct Handoff
    ========================================================================== */
@@ -927,7 +956,6 @@ function initContactForm() {
   const form = document.getElementById('contact-form');
   const statusEl = document.getElementById('form-status');
   const sendBtn = document.getElementById('send-btn');
-  const linkedInUrl = 'https://www.linkedin.com/in/aniruth17/';
 
   if (!form || !statusEl || !sendBtn) return;
 
@@ -935,6 +963,7 @@ function initContactForm() {
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const linkedInUrl = window.__PORTFOLIO_LINKEDIN_URL__ || 'https://www.linkedin.com/in/aniruth17/';
 
     const name = (document.getElementById('contact-name').value || '').trim();
     const email = (document.getElementById('contact-email').value || '').trim();
@@ -1046,6 +1075,12 @@ function initPhotoHandler() {
   });
 
   img.addEventListener('error', () => {
+    const rawSrc = img.getAttribute('src') || '';
+    if (!img.dataset.mf && rawSrc.startsWith('assets/images/')) {
+      img.dataset.mf = '1';
+      img.src = `/api/media?path=${encodeURIComponent(rawSrc)}`;
+      return;
+    }
     img.style.display = 'none';
     fallback.style.display = 'flex';
   });
@@ -1054,8 +1089,14 @@ function initPhotoHandler() {
     img.style.display = 'block';
     fallback.style.display = 'none';
   } else if (img.complete && img.naturalWidth === 0) {
-    img.style.display = 'none';
-    fallback.style.display = 'flex';
+    const rawSrc = img.getAttribute('src') || '';
+    if (!img.dataset.mf && rawSrc.startsWith('assets/images/')) {
+      img.dataset.mf = '1';
+      img.src = `/api/media?path=${encodeURIComponent(rawSrc)}`;
+    } else {
+      img.style.display = 'none';
+      fallback.style.display = 'flex';
+    }
   }
 }
 
@@ -1091,4 +1132,606 @@ function initNavScrollSpy() {
   }, observerOptions);
 
   sections.forEach((section) => observer.observe(section));
+}
+
+/* ==========================================================================
+   11. Dynamic Portfolio Data Loader & Renderer
+   ========================================================================== */
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function normalizeUrl(url, fallback = '#') {
+  const raw = String(url || '').trim();
+  if (!raw) return fallback;
+  if (/^(https?:\/\/|assets\/|\/)/i.test(raw)) return raw;
+  return fallback;
+}
+
+async function fetchPortfolioDataWithTimeout(timeoutMs) {
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+
+  async function tryFetch(url) {
+    const resp = await fetch(url, {
+      cache: 'no-store',
+      signal: controller ? controller.signal : undefined
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const json = await resp.json();
+    return json && json.data ? json.data : json;
+  }
+
+  try {
+    try {
+      return await tryFetch('/api/portfolio');
+    } catch {
+      return await tryFetch('data/portfolio.json');
+    }
+  } catch {
+    return null;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+function renderStatCards(container, stats) {
+  if (!container || !Array.isArray(stats)) return;
+  container.innerHTML = stats
+    .map(
+      (s) => `
+      <div class="stat-card card reveal is-visible">
+        <div class="stat-value">
+          <span class="stat-counter" data-target="${escapeHtml(s.target)}" data-prefix="${escapeHtml(s.prefix || '')}" data-suffix="${escapeHtml(s.suffix || '')}">${escapeHtml(`${s.prefix || ''}${s.target}${s.suffix || ''}`)}</span>
+        </div>
+        <div class="stat-label">${escapeHtml(s.label)}</div>
+      </div>`
+    )
+    .join('');
+}
+
+function applyPortfolioData(data) {
+  if (!data || typeof data !== 'object') return;
+
+  if (data.profile) {
+    const p = data.profile;
+    if (p.pageTitle) document.title = p.pageTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && p.metaDescription) metaDesc.setAttribute('content', p.metaDescription);
+
+    const brandNameEl = document.querySelector('.brand-name');
+    if (brandNameEl && p.brandName) brandNameEl.textContent = p.brandName;
+
+    const badgePill = document.querySelector('.hero-text .badge-pill');
+    if (badgePill && p.badge) {
+      badgePill.innerHTML = `<span class="badge-dot" aria-hidden="true"></span> ${escapeHtml(p.badge)}`;
+    }
+
+    const headingEl = document.querySelector('.hero-heading');
+    if (headingEl && (p.heroHeadingPrefix || p.heroHeadingAccent || p.heroHeadingSuffix)) {
+      headingEl.innerHTML = `${escapeHtml(p.heroHeadingPrefix || '')}<span class="text-accent">${escapeHtml(p.heroHeadingAccent || '')}</span>${escapeHtml(p.heroHeadingSuffix || '')}`;
+    }
+
+    const heroDescEl = document.querySelector('.hero-desc');
+    if (heroDescEl && p.heroDescription) heroDescEl.textContent = p.heroDescription;
+
+    const linkedinUrl = normalizeUrl(p.linkedinUrl, 'https://www.linkedin.com/in/aniruth17/');
+    const githubUrl = normalizeUrl(p.githubUrl, 'https://github.com/Aniruthgithu');
+    window.__PORTFOLIO_LINKEDIN_URL__ = linkedinUrl;
+
+    ['hero-linkedin-btn', 'about-linkedin-btn'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.href = linkedinUrl;
+    });
+    ['hero-github-btn', 'about-github-btn'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.href = githubUrl;
+    });
+
+    const resumeBtn = document.getElementById('hero-resume-btn');
+    if (resumeBtn) {
+      const resumeUrl = p.resumeUrl ? normalizeUrl(p.resumeUrl, '') : '';
+      const resumeFileName = p.resumeFileName || 'Haris-Aniruth-Resume.pdf';
+      if (resumeUrl) {
+        resumeBtn.dataset.resumePath = resumeUrl;
+        resumeBtn.setAttribute('download', resumeFileName);
+        if (resumeUrl.startsWith('assets/resume/')) {
+          resumeBtn.href = `/api/media?path=${encodeURIComponent(resumeUrl)}&download=1&filename=${encodeURIComponent(resumeFileName)}`;
+          resumeBtn.removeAttribute('target');
+          resumeBtn.removeAttribute('rel');
+        } else {
+          resumeBtn.href = resumeUrl;
+          if (/^https?:\/\//i.test(resumeUrl)) {
+            resumeBtn.target = '_blank';
+            resumeBtn.rel = 'noopener noreferrer';
+          }
+        }
+      } else {
+        resumeBtn.href = '#';
+        resumeBtn.dataset.resumePath = '';
+        resumeBtn.removeAttribute('download');
+      }
+    }
+
+    const imgEl = document.getElementById('profile-img');
+    if (imgEl && p.photoSrc) {
+      imgEl.dataset.mf = '';
+      imgEl.style.display = 'block';
+      imgEl.src = p.photoSrc;
+    }
+    const letterEl = document.querySelector('.photo-letter');
+    if (letterEl && p.photoMonogram) letterEl.textContent = p.photoMonogram;
+    const fallbackName = document.querySelector('.photo-fallback-name');
+    if (fallbackName && p.brandName) fallbackName.textContent = p.brandName;
+    const roleLabel = document.querySelector('.photo-label');
+    if (roleLabel && p.photoRoleLabel) roleLabel.textContent = p.photoRoleLabel;
+  }
+
+  if (data.about) {
+    const aboutCard = document.querySelector('#about .about-card');
+    if (aboutCard && Array.isArray(data.about.paragraphs)) {
+      aboutCard.querySelectorAll('.about-text').forEach((node) => node.remove());
+      const skillsGroup = document.getElementById('about-skills-chips');
+      data.about.paragraphs.forEach((text) => {
+        const p = document.createElement('p');
+        p.className = 'about-text';
+        p.textContent = text;
+        if (skillsGroup) {
+          aboutCard.insertBefore(p, skillsGroup);
+        } else {
+          aboutCard.prepend(p);
+        }
+      });
+    }
+
+    const skillsEl = document.getElementById('about-skills-chips');
+    if (skillsEl && Array.isArray(data.about.skills)) {
+      skillsEl.innerHTML = data.about.skills
+        .map((skill) => `<span class="chip">${escapeHtml(skill)}</span>`)
+        .join('');
+    }
+
+    const aboutStatsGrid = document.querySelector('#about .stats-grid');
+    if (aboutStatsGrid && Array.isArray(data.about.stats)) {
+      renderStatCards(aboutStatsGrid, data.about.stats);
+    }
+  }
+
+  if (data.experience) {
+    const timeline = document.getElementById('experience-timeline');
+    if (timeline && Array.isArray(data.experience.timeline)) {
+      const itemsHtml = data.experience.timeline
+        .map((item) => {
+          const highlight = Boolean(item.isHighlight);
+          const headerRight = highlight
+            ? `<span class="highlight-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span>${escapeHtml(item.label)}</span>
+              </span>`
+            : `<span class="card-label">${escapeHtml(item.label)}</span>`;
+
+          const bulletsHtml = (item.bullets || [])
+            .map(
+              (b) => `<li><span class="bullet-dot" aria-hidden="true"></span><span>${escapeHtml(b)}</span></li>`
+            )
+            .join('');
+
+          return `
+            <article class="timeline-item reveal is-visible">
+              <span class="timeline-dot${highlight ? ' timeline-dot-highlight' : ''}" aria-hidden="true"></span>
+              <div class="card exp-card${highlight ? ' exp-card-highlight' : ''}">
+                <div class="exp-header">
+                  <span class="date-tag">${escapeHtml(item.dateTag)}</span>
+                  ${headerRight}
+                </div>
+                <h3 class="card-title">${escapeHtml(item.title)}</h3>
+                <ul class="bullet-list">${bulletsHtml}</ul>
+              </div>
+            </article>`;
+        })
+        .join('');
+
+      timeline.innerHTML = `<div class="timeline-line" aria-hidden="true"></div>${itemsHtml}`;
+    }
+
+    const softSkillsGroup = document.querySelector('.soft-skills-card .chips-group');
+    if (softSkillsGroup && Array.isArray(data.experience.softSkills)) {
+      softSkillsGroup.innerHTML = data.experience.softSkills
+        .map((s) => `<span class="chip">${escapeHtml(s)}</span>`)
+        .join('');
+    }
+  }
+
+  if (Array.isArray(data.projects)) {
+    const projectsGrid = document.getElementById('projects-grid');
+    if (projectsGrid) {
+      projectsGrid.innerHTML = data.projects
+        .map((proj) => {
+          const cats = Array.isArray(proj.categories) ? proj.categories.join(' ') : '';
+          const chipsHtml = (proj.techChips || [])
+            .map((c) => `<span class="tech-chip">${escapeHtml(c)}</span>`)
+            .join('');
+          return `
+            <article class="card project-card reveal is-visible modal-trigger" data-category="${escapeHtml(cats)}" data-modal-id="${escapeHtml(proj.id)}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(proj.title)}">
+              <div>
+                <div class="project-header">
+                  <h3 class="project-title">${escapeHtml(proj.title)}</h3>
+                  <div class="project-meta-tags">
+                    <span class="year-tag">${escapeHtml(proj.year)}</span>
+                    <span class="project-tag">${escapeHtml(proj.tag)}</span>
+                  </div>
+                </div>
+                <p class="project-desc">${escapeHtml(proj.description)}</p>
+                <p class="project-role"><strong>My role:</strong> ${escapeHtml(proj.role)}</p>
+              </div>
+              <div class="project-footer">
+                <div class="tech-chips">${chipsHtml}</div>
+                <button type="button" class="view-details-btn" data-modal-target="${escapeHtml(proj.id)}">
+                  <span>View details</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </article>`;
+        })
+        .join('');
+    }
+
+    data.projects.forEach((proj) => {
+      if (!proj.id) return;
+      const m = proj.modal || {};
+      MODAL_DATA[proj.id] = {
+        meta: Array.isArray(m.meta) ? m.meta : [proj.year || '', proj.tag || ''],
+        title: proj.title || '',
+        subtitle: m.subtitle || (proj.role ? `My role: ${proj.role}` : ''),
+        paragraphs: Array.isArray(m.paragraphs) ? m.paragraphs : [proj.description || ''],
+        bullets: Array.isArray(m.bullets) ? m.bullets : [],
+        link: m.link && m.link.url ? m.link : undefined,
+        chips: Array.isArray(m.chips) ? m.chips : proj.techChips || [],
+        closing: m.closing || ''
+      };
+    });
+  }
+
+  if (data.achievements) {
+    const spotlightGrid = document.querySelector('#achievements .spotlight-grid');
+    if (spotlightGrid && Array.isArray(data.achievements.spotlights)) {
+      spotlightGrid.innerHTML = data.achievements.spotlights
+        .map((sp) => {
+          const iconSvg = sp.icon === 'award'
+            ? `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>`
+            : `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>`;
+
+          return `
+            <article class="card spotlight-card reveal is-visible modal-trigger" data-modal-id="${escapeHtml(sp.id)}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(sp.title)}">
+              <div class="spotlight-top">
+                <div class="spotlight-badge-icon" aria-hidden="true">${iconSvg}</div>
+                <span class="date-tag">${escapeHtml(sp.dateTag)}</span>
+              </div>
+              <div class="card-label">${escapeHtml(sp.label)}</div>
+              <h3 class="spotlight-title">${escapeHtml(sp.title)}</h3>
+              <p class="spotlight-desc">${escapeHtml(sp.description)}</p>
+              <div class="spotlight-cta">
+                <span>Read full story</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </div>
+            </article>`;
+        })
+        .join('');
+
+      data.achievements.spotlights.forEach((sp) => {
+        if (!sp.id) return;
+        const m = sp.modal || {};
+        MODAL_DATA[sp.id] = {
+          meta: Array.isArray(m.meta) ? m.meta : ['Spotlight', sp.dateTag || ''],
+          title: sp.title || '',
+          subtitle: m.subtitle || '',
+          paragraphs: Array.isArray(m.paragraphs) ? m.paragraphs : [sp.description || ''],
+          bullets: Array.isArray(m.bullets) ? m.bullets : [],
+          chips: Array.isArray(m.chips) ? m.chips : [],
+          closing: m.closing || ''
+        };
+      });
+    }
+
+    const achieveStatsGrid = document.querySelector('#achievements .stats-grid');
+    if (achieveStatsGrid && Array.isArray(data.achievements.stats)) {
+      renderStatCards(achieveStatsGrid, data.achievements.stats);
+    }
+
+    const achieveTimeline = document.getElementById('achieve-timeline');
+    if (achieveTimeline && Array.isArray(data.achievements.milestones)) {
+      const catNames = {
+        awards: 'Awards',
+        hackathons: 'Hackathons',
+        leadership: 'Leadership',
+        learning: 'Learning'
+      };
+      achieveTimeline.innerHTML = data.achievements.milestones
+        .map((ms) => {
+          const cat = ms.category || 'learning';
+          const badge = catNames[cat] || cat;
+          return `
+            <article class="achieve-row card reveal is-visible" data-achieve-cat="${escapeHtml(cat)}">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">${escapeHtml(badge)}</span>
+                <span class="date-tag">${escapeHtml(ms.date)}</span>
+              </div>
+              <h4 class="achieve-row-title">${escapeHtml(ms.title)}</h4>
+              <p class="achieve-row-desc">${escapeHtml(ms.description)}</p>
+            </article>`;
+        })
+        .join('');
+    }
+
+    const certsList = document.querySelector('.learning-card .bullet-list');
+    if (certsList && Array.isArray(data.achievements.certifications)) {
+      certsList.innerHTML = data.achievements.certifications
+        .map(
+          (cert) => `
+          <li>
+            <span class="bullet-dot" aria-hidden="true"></span>
+            <span><strong>${escapeHtml(cert.title)}</strong>${cert.detail ? ` — ${escapeHtml(cert.detail)}` : ''}</span>
+          </li>`
+        )
+        .join('');
+    }
+  }
+
+  if (data.education) {
+    const eduGrid = document.querySelector('#education .two-col-grid');
+    if (eduGrid && eduGrid.children.length >= 2) {
+      const leftCard = eduGrid.children[0];
+      const rightCard = eduGrid.children[1];
+
+      const lbl = leftCard.querySelector('.card-label');
+      if (lbl && data.education.label) lbl.textContent = data.education.label;
+      const deg = leftCard.querySelector('.card-title');
+      if (deg && data.education.degree) deg.textContent = data.education.degree;
+      const inst = leftCard.querySelector('.institution-name');
+      if (inst && data.education.institution) inst.textContent = data.education.institution;
+      const bulletsEl = leftCard.querySelector('.bullet-list');
+      if (bulletsEl && Array.isArray(data.education.bullets)) {
+        bulletsEl.innerHTML = data.education.bullets
+          .map((b) => `<li><span class="bullet-dot" aria-hidden="true"></span><span>${escapeHtml(b)}</span></li>`)
+          .join('');
+      }
+
+      const focusChips = rightCard.querySelector('.chips-group');
+      if (focusChips && Array.isArray(data.education.focusAreas)) {
+        focusChips.innerHTML = data.education.focusAreas
+          .map((f) => `<span class="chip">${escapeHtml(f)}</span>`)
+          .join('');
+      }
+    }
+  }
+
+  if (Array.isArray(data.gallery)) {
+    const galleryGrid = document.querySelector('#gallery .gallery-grid');
+    if (galleryGrid) {
+      galleryGrid.innerHTML = data.gallery
+        .map(
+          (g) => `
+          <figure class="gallery-tile reveal is-visible gallery-trigger" tabindex="0" role="button" data-lightbox-src="${escapeHtml(g.src)}" data-lightbox-title="${escapeHtml(g.lightboxTitle || g.caption)}" data-lightbox-caption="${escapeHtml(g.lightboxCaption || '')}" aria-label="View photo: ${escapeHtml(g.lightboxTitle || g.caption)}">
+            <img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.alt || g.caption)}" loading="lazy" onerror="if(!this.dataset.mf && this.getAttribute('src') && this.getAttribute('src').startsWith('assets/images/')){this.dataset.mf='1';this.src='/api/media?path='+encodeURIComponent(this.getAttribute('src'));}">
+            <figcaption class="gallery-caption">${escapeHtml(g.caption)}</figcaption>
+          </figure>`
+        )
+        .join('');
+    }
+  }
+
+  if (data.contact) {
+    const c = data.contact;
+    if (c.linkedinUrl) window.__PORTFOLIO_LINKEDIN_URL__ = normalizeUrl(c.linkedinUrl, window.__PORTFOLIO_LINKEDIN_URL__);
+    const directDesc = document.querySelector('.contact-direct-card .direct-desc');
+    if (directDesc && c.description) directDesc.textContent = c.description;
+
+    const details = document.getElementById('contact-details');
+    if (details) {
+      const items = [
+        { label: 'LinkedIn:', href: normalizeUrl(c.linkedinUrl, 'https://www.linkedin.com/in/aniruth17/'), text: c.linkedinLabel || 'linkedin.com/in/aniruth17' },
+        { label: 'GitHub:', href: normalizeUrl(c.githubUrl, 'https://github.com/Aniruthgithu'), text: c.githubLabel || 'github.com/Aniruthgithu' },
+        c.email ? { label: 'Email:', href: `mailto:${c.email}`, text: c.email } : null,
+        { label: 'Roles:', text: c.roles || '' },
+        { label: 'Position:', text: c.position || '' },
+        { label: 'College:', text: c.college || '' },
+        { label: 'Location:', text: c.location || '' }
+      ].filter(Boolean);
+
+      details.innerHTML = items
+        .map((item) => {
+          const valHtml = item.href
+            ? `<a href="${escapeHtml(item.href)}" ${item.href.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="detail-val detail-link">${escapeHtml(item.text)}</a>`
+            : `<span class="detail-val">${escapeHtml(item.text)}</span>`;
+          return `<div class="contact-item"><span class="detail-label">${escapeHtml(item.label)}</span>${valHtml}</div>`;
+        })
+        .join('');
+    }
+
+    const disclaimerSpan = document.querySelector('.direct-disclaimer span');
+    if (disclaimerSpan && c.disclaimer) disclaimerSpan.textContent = c.disclaimer;
+  }
+}
+
+/* ==========================================================================
+   12. Background Music Toggle (Custom Audio File or Ambient Web Audio Synth)
+   ========================================================================== */
+function initMusicPlayer(config) {
+  const btn = document.getElementById('music-toggle-btn');
+  const labelEl = document.getElementById('music-toggle-label');
+  const audioEl = document.getElementById('bg-music-audio');
+  if (!btn || !labelEl) return;
+
+  const settings = {
+    enabled: config && typeof config.enabled === 'boolean' ? config.enabled : true,
+    title: (config && config.title) || 'Portfolio Theme',
+    src: config && typeof config.src === 'string' ? config.src.trim() : 'assets/audio/theme.mp3',
+    volume: config && typeof config.volume === 'number' ? Math.max(0, Math.min(100, config.volume)) : 45
+  };
+
+  if (!settings.enabled) {
+    btn.classList.add('is-hidden');
+    return;
+  }
+
+  btn.classList.remove('is-hidden');
+  btn.title = `Background Music: ${settings.title}`;
+
+  let isPlaying = false;
+  let useExternalAudio = Boolean(settings.src && audioEl);
+  let audioCtx = null;
+  let masterGain = null;
+  let chordTimer = null;
+  let activeNodes = [];
+
+  if (useExternalAudio && audioEl) {
+    audioEl.src = settings.src;
+    audioEl.volume = settings.volume / 100;
+    audioEl.addEventListener('error', () => {
+      useExternalAudio = false;
+      if (isPlaying) {
+        startAmbientSynth();
+      }
+    });
+  }
+
+  function updateButtonUi() {
+    btn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+    btn.setAttribute('aria-label', isPlaying ? `Pause background music (${settings.title})` : `Play background music (${settings.title})`);
+    labelEl.textContent = isPlaying ? 'Playing' : 'Music';
+  }
+
+  function stopAmbientSynth() {
+    if (chordTimer) {
+      clearInterval(chordTimer);
+      chordTimer = null;
+    }
+    if (masterGain && audioCtx) {
+      const now = audioCtx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setTargetAtTime(0.0001, now, 0.15);
+    }
+    setTimeout(() => {
+      activeNodes.forEach((node) => {
+        try {
+          if (typeof node.stop === 'function') node.stop();
+          node.disconnect();
+        } catch {}
+      });
+      activeNodes = [];
+    }, 350);
+  }
+
+  function startAmbientSynth() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+
+    if (!audioCtx) {
+      audioCtx = new AudioCtx();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+
+    stopAmbientSynth();
+
+    masterGain = audioCtx.createGain();
+    const targetVol = Math.max(0.02, (settings.volume / 100) * 0.14);
+    masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+    masterGain.gain.linearRampToValueAtTime(targetVol, audioCtx.currentTime + 1.2);
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 440;
+    filter.Q.value = 0.7;
+
+    filter.connect(masterGain);
+    masterGain.connect(audioCtx.destination);
+    activeNodes.push(filter, masterGain);
+
+    // Warm ambient progression: Fmaj7 -> Dm7 -> Bbmaj7 -> C6
+    const chords = [
+      [174.61, 220.0, 261.63, 329.63],
+      [146.83, 220.0, 261.63, 349.23],
+      [116.54, 174.61, 220.0, 293.66],
+      [130.81, 196.0, 261.63, 329.63]
+    ];
+    let step = 0;
+
+    function playChord(freqs) {
+      if (!audioCtx || !isPlaying) return;
+      const now = audioCtx.currentTime;
+      freqs.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const noteGain = audioCtx.createGain();
+        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.linearRampToValueAtTime(0.18 / freqs.length, now + 1.1);
+        noteGain.gain.setValueAtTime(0.18 / freqs.length, now + 2.8);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 4.4);
+
+        osc.connect(noteGain);
+        noteGain.connect(filter);
+        osc.onended = () => {
+          try {
+            osc.disconnect();
+            noteGain.disconnect();
+          } catch {}
+          activeNodes = activeNodes.filter((n) => n !== osc && n !== noteGain);
+        };
+        osc.start(now);
+        osc.stop(now + 4.5);
+        activeNodes.push(osc, noteGain);
+      });
+    }
+
+    playChord(chords[step]);
+    chordTimer = setInterval(() => {
+      if (!isPlaying) return;
+      step = (step + 1) % chords.length;
+      playChord(chords[step]);
+    }, 4000);
+  }
+
+  async function toggleMusic() {
+    if (isPlaying) {
+      isPlaying = false;
+      if (audioEl && !audioEl.paused) {
+        audioEl.pause();
+      }
+      stopAmbientSynth();
+      updateButtonUi();
+      return;
+    }
+
+    isPlaying = true;
+    updateButtonUi();
+
+    if (useExternalAudio && audioEl) {
+      try {
+        await audioEl.play();
+        return;
+      } catch {
+        useExternalAudio = false;
+      }
+    }
+    startAmbientSynth();
+  }
+
+  btn.addEventListener('click', toggleMusic);
+  updateButtonUi();
 }

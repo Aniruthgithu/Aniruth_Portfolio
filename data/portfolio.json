@@ -1,0 +1,778 @@
+{
+  "profile": {
+    "brandName": "Haris Aniru",
+    "pageTitle": "Haris Aniruth — Portfolio",
+    "metaDescription": "Portfolio of Haris Aniruth — Java Developer, AI-Powered Software Developer, Freelancer, and Joint Secretary at BRIGITZ Association of IT, SXCCE.",
+    "badge": "Java & AI Developer · B.Tech IT",
+    "heroHeadingPrefix": "Hi, I'm ",
+    "heroHeadingAccent": "Haris Aniruth",
+    "heroHeadingSuffix": ". I build Java backends, AI apps & IoT systems.",
+    "heroDescription": "A Java Developer, AI-powered software developer, and freelancer studying Information Technology at SXCCE, serving as Joint Secretary of the BRIGITZ Association of IT. I build resilient IoT networks, full-stack Spring applications, and AI solutions across national hackathons and real-world challenges.",
+    "linkedinUrl": "https://www.linkedin.com/in/aniruth17/",
+    "githubUrl": "https://github.com/Aniruthgithu",
+    "photoSrc": "assets/images/photo.jpg",
+    "photoMonogram": "HA",
+    "photoRoleLabel": "Java · AI · Full-Stack Developer",
+    "resumeUrl": "assets/resume/invoice-mx95wsce.pdf",
+    "resumeFileName": "Haris-Aniruth-Resume.pdf"
+  },
+  "music": {
+    "enabled": true,
+    "title": "Portfolio Theme",
+    "src": "assets/audio/theme.mp3",
+    "volume": 45
+  },
+  "about": {
+    "paragraphs": [
+      "I'm an Information Technology student at St. Xavier's Catholic College of Engineering (SXCCE), Nagercoil, working as a Java Developer, AI-powered software developer, and freelancer. During my 30-day full-stack internship at Ethical Intelligent Technologies LLP, I learned to understand the logic behind every line of code—constantly asking \"Why?\" across client-to-database workflows, Java Spring Security, and web threat defense.",
+      "Outside class, I serve as Joint Secretary of the BRIGITZ Association of IT, organizing department events and technical challenges. Alongside my teammates, I've won 1st Prize at the Dream2Reality Idea Competition and built solutions for BYTATHON 2026, YUKTHI National Hackathon 2026, MSME Hackathon 6.0, Hackathon 360° 4.0, CapeXtreme, and Smart India Hackathon (2025 & 2026)."
+    ],
+    "skills": [
+      "Java",
+      "Java Spring & Security",
+      "AI-Powered Apps",
+      "Full-Stack Web",
+      "IoT & ESP32",
+      "LoRa Mesh",
+      "Arduino",
+      "Web Scraping",
+      "Cybersecurity Basics",
+      "Git & Version Control",
+      "Figma · Canva"
+    ],
+    "stats": [
+      {
+        "target": 1,
+        "prefix": "",
+        "suffix": "st Prize",
+        "label": "Dream2Reality Idea Competition"
+      },
+      {
+        "target": 30,
+        "prefix": "",
+        "suffix": " Days",
+        "label": "Java & Full-Stack Internship @ EIT"
+      },
+      {
+        "target": 30,
+        "prefix": "",
+        "suffix": " of 370",
+        "label": "Teams selected at CapeXtreme"
+      },
+      {
+        "target": 8,
+        "prefix": "",
+        "suffix": "+",
+        "label": "Hackathons, expos & idea contests"
+      }
+    ]
+  },
+  "experience": {
+    "timeline": [
+      {
+        "dateTag": "2026–27",
+        "label": "Leadership · BRIGITZ Association of IT",
+        "isHighlight": true,
+        "title": "Joint Secretary, BRIGITZ Association of IT (SXCCE)",
+        "bullets": [
+          "Installed as Joint Secretary during the Department of IT Inauguration, marking my first leadership office in the association.",
+          "Collaborated with Secretary Altrin Benser, Treasurer Absara C.S, Joint Treasurer Shernika S.S, and the BRIGITZ team to plan and deliver the department inauguration and TECHBETA 2026 National Level Technical Symposium.",
+          "Served as Student Coordinator for the WWW Day technical competition—designing rules, event flow, and timing for a 1-hour Figma/Canva webpage recreation challenge."
+        ]
+      },
+      {
+        "dateTag": "Ongoing",
+        "label": "FREELANCE · SOFTWARE",
+        "isHighlight": false,
+        "title": "Freelance Java & AI-Powered Software Developer",
+        "bullets": [
+          "Developing Java backend services, secure authentication workflows, and AI-powered web tools focused on practical, real-world usability.",
+          "Delivering rapid prototypes using full-stack development, web scraping, and AI integration workflows."
+        ]
+      },
+      {
+        "dateTag": "30-day internship · 2026",
+        "label": "INTERN · JAVA & SECURITY",
+        "isHighlight": false,
+        "title": "Full Stack Development Intern @ Ethical Intelligent Technologies LLP (EIT)",
+        "bullets": [
+          "Completed 15 days of onsite training followed by 15 days of online learning with a strong focus on Java, Java Spring, and Java Spring Security.",
+          "Built end-to-end client-to-database web workflows, backend authentication, and secure application design exercises.",
+          "Explored cybersecurity topics including malware, man-in-the-middle (MITM) attacks, and proxy servers under CEO Mr. Rafiq Ahamed and the EIT team."
+        ]
+      },
+      {
+        "dateTag": "2025–2026",
+        "label": "ORGANIZER & EXHIBITOR · SXCCE",
+        "isHighlight": false,
+        "title": "Organizer & Exhibitor, Project Expo 2K26 & IntelliTech 2026",
+        "bullets": [
+          "Supported the organizing side and presented the Hybrid Wi-Fi LoRa Emergency Shadow Network at Project Expo 2K26 (IEEE Student Branch, SXCCE).",
+          "Co-crafted the Department of IT welcome board and built interactive gesture & computer-vision games for the IntelliTech 2026 FunZone for visiting school students."
+        ]
+      }
+    ],
+    "softSkills": [
+      "Leadership",
+      "Event Coordination",
+      "Problem Solving",
+      "Team Collaboration",
+      "Rapid Prototyping",
+      "Time Management"
+    ]
+  },
+  "projects": [
+    {
+      "id": "proj-shadow-network",
+      "title": "Emergency Shadow Network",
+      "year": "2025–2026",
+      "tag": "MSME Hackathon 6.0",
+      "categories": [
+        "iot",
+        "ai",
+        "web"
+      ],
+      "description": "Local-first disaster communication & AI rescue platform using Wi-Fi Shadow Nodes, self-healing LoRa mesh, GPS/GNSS, and an offline rescue dashboard.",
+      "role": "System architecture, mesh rescue workflow & expo presenter",
+      "techChips": [
+        "LoRa Mesh",
+        "Wi-Fi",
+        "GPS/GNSS",
+        "Local AI"
+      ],
+      "modal": {
+        "meta": [
+          "2025–2026",
+          "MSME Hackathon 6.0",
+          "IoT · AI · Web"
+        ],
+        "subtitle": "My role: System architecture, mesh rescue workflow & expo presenter",
+        "paragraphs": [
+          "A local-first disaster communication and AI rescue intelligence platform built to create temporary connectivity inside flood, earthquake, cyclone, and industrial accident zones when cellular networks collapse.",
+          "Core Architecture: Victim → Shadow Node → LoRa Mesh → Gateway → Local Command Server → Local AI → Rescue Station → Rescue Team."
+        ],
+        "bullets": [
+          "Wi-Fi & Physical SOS: Smartphones connect to nearby \"Emergency-Help\" Shadow Nodes via captive portal, while people without phones can press a physical SOS button.",
+          "Self-Healing LoRa Mesh & GPS/GNSS: Long-range node-to-node routing with automatic rerouting, blinking LED, siren, and silent/damaged node alerts at ₹1500–₹2200 per drone-deployable node.",
+          "Local AI & Offline Dashboard: Prioritizes cases by severity, waiting time, victim clustering, location confidence, and rescue accessibility, with AWS synchronization when connectivity returns.",
+          "Evolved from IEEE MOVE-A-THON 2025 (Team Shadow Net) to a Frontend Web Simulation, Project Expo 2K26 (IEEE SXCCE), and MSME Hackathon 6.0."
+        ],
+        "link": null,
+        "chips": [
+          "Wi-Fi Captive Portal",
+          "LoRa Mesh",
+          "GPS/GNSS",
+          "Local AI",
+          "Offline Dashboard",
+          "AWS Sync"
+        ],
+        "closing": "When the network disappears, we create one."
+      }
+    },
+    {
+      "id": "proj-smart-home",
+      "title": "Smart Home – IoT Automation",
+      "year": "2026",
+      "tag": "IEEE SSCS Challenge",
+      "categories": [
+        "iot",
+        "ai"
+      ],
+      "description": "Automated smart-home hardware featuring rain-retracting clothes drying, occupancy-driven entry/exit doors & lighting, and ML drying analysis.",
+      "role": "Arduino/ESP32 automation, servo control & ML estimation",
+      "techChips": [
+        "Arduino",
+        "ESP32",
+        "Servo Motors",
+        "ML"
+      ],
+      "modal": {
+        "meta": [
+          "2026",
+          "IEEE SSCS Arduino Challenge",
+          "IoT · AI"
+        ],
+        "subtitle": "My role: Arduino/ESP32 automation, servo control & ML drying analysis",
+        "paragraphs": [
+          "Hands-on IoT and Machine Learning home automation prototype built for the IEEE SSCS Arduino Proficiency Challenge using Arduino, ESP32, sensors, and servo motors."
+        ],
+        "bullets": [
+          "Smart Clothes Drying: Automatically moves the drying rack outside when conditions are suitable and retracts it when rain is detected.",
+          "Smart Entry & Exit: Detects people entering and leaving, controls the door automatically, and manages room lighting based on occupancy.",
+          "ML-Based Drying Analysis: Analyses environmental sensor conditions to estimate suitable drying conditions.",
+          "Mentored by Dr. A. Darwin Jose Raju, Anunitha C, and Ashmi Sylus alongside teammates Shernika S.S and Brindha K."
+        ],
+        "link": {
+          "label": "Watch Project Demo",
+          "url": "https://lnkd.in/gYDRVzrk"
+        },
+        "chips": [
+          "Arduino",
+          "ESP32",
+          "Servo Motors",
+          "IoT Sensors",
+          "Machine Learning"
+        ],
+        "closing": "Real learning happens when we build, experiment, and solve problems together."
+      }
+    },
+    {
+      "id": "proj-bizai",
+      "title": "Biz AI",
+      "year": "2026",
+      "tag": "Hackathon 360° 4.0",
+      "categories": [
+        "ai",
+        "web"
+      ],
+      "description": "AI-powered smart business management platform offering intelligent automation, AI-based recommendations, inventory tracking, and analytics.",
+      "role": "Core software developer & Round 1 international qualifier",
+      "techChips": [
+        "AI",
+        "Automation",
+        "Analytics",
+        "Web App"
+      ],
+      "modal": {
+        "meta": [
+          "2026",
+          "Hackathon 360° 4.0",
+          "AI · Web"
+        ],
+        "subtitle": "My role: Core software developer & Round 1 international qualifier",
+        "paragraphs": [
+          "AI-powered smart business management platform created during our first international-level online hackathon—Hackathon 360° 4.0—even while balancing university exams."
+        ],
+        "bullets": [
+          "Cleared Round 1 of Hackathon 360° 4.0 alongside teammates Shernika S.S, Haris Aswath, Ariya Sree S, Shibani M, and Priyadharsan.",
+          "Designed to help businesses boost operational efficiency through intelligent automation, AI-based recommendations, inventory tracking, and analytics."
+        ],
+        "link": null,
+        "chips": [
+          "AI Integration",
+          "Business Automation",
+          "Inventory Tracking",
+          "Analytics",
+          "Hackathon 360° 4.0"
+        ],
+        "closing": ""
+      }
+    },
+    {
+      "id": "proj-eit-auth",
+      "title": "Java Spring Security Web System",
+      "year": "2026",
+      "tag": "EIT Internship",
+      "categories": [
+        "web"
+      ],
+      "description": "Full-stack client-to-database web architecture with Java, Spring, and Spring Security focused on authentication and web threat defense.",
+      "role": "Java backend, Spring Security & server workflow developer",
+      "techChips": [
+        "Java",
+        "Java Spring",
+        "Spring Security",
+        "SQL"
+      ],
+      "modal": {
+        "meta": [
+          "2026",
+          "30-Day Internship",
+          "Java · Spring Security"
+        ],
+        "subtitle": "My role: Full-stack Java backend & authentication developer @ EIT LLP",
+        "paragraphs": [
+          "Practical backend authentication and client-to-database web engineering exercises completed during a 30-day internship (15 days onsite + 15 days online) at Ethical Intelligent Technologies LLP."
+        ],
+        "bullets": [
+          "Built hands-on workflows with Java, Java Spring, and Java Spring Security—connecting client interfaces, servers, request/response lifecycles, and databases.",
+          "Explored practical web cybersecurity concepts including malware, man-in-the-middle (MITM) attacks, and proxy servers.",
+          "Mentored by CEO Mr. Rafiq Ahamed, focusing on understanding the logic behind every line of code and asking \"Why?\" instead of copy-pasting."
+        ],
+        "link": null,
+        "chips": [
+          "Java",
+          "Java Spring",
+          "Spring Security",
+          "Authentication",
+          "Cybersecurity"
+        ],
+        "closing": ""
+      }
+    },
+    {
+      "id": "proj-bytathon-agri",
+      "title": "AgriTech Post-Harvest Solution",
+      "year": "2026",
+      "tag": "BYTATHON 2026",
+      "categories": [
+        "ai",
+        "web"
+      ],
+      "description": "24-hour hackathon solution built at NICHE to help farmers become digitally accessible and reduce food spoilage and post-harvest losses.",
+      "role": "24-hour full-stack & problem-solving teammate",
+      "techChips": [
+        "AgriTech",
+        "Web Platform",
+        "24h Sprint"
+      ],
+      "modal": {
+        "meta": [
+          "2026",
+          "BYTATHON 2026",
+          "AI · Web"
+        ],
+        "subtitle": "My role: 24-hour hackathon full-stack & problem-solving teammate",
+        "paragraphs": [
+          "Built during BYTATHON 2026, a 24-hour hackathon organized by Noorul Islam Centre for Higher Education (NICHE)."
+        ],
+        "bullets": [
+          "Addressed real-world agricultural challenges—helping farmers become digitally accessible and reducing food spoilage and post-harvest losses through technology.",
+          "Collaborated across 24 hours with teammates Shernika S.S, Haris Aswath, and Shibani M, encouraged by faculty mentors Angelin Monisha Sharean T M and Dr. Geo Jenefer."
+        ],
+        "link": null,
+        "chips": [
+          "AgriTech",
+          "24-Hour Hackathon",
+          "NICHE",
+          "Teamwork"
+        ],
+        "closing": ""
+      }
+    },
+    {
+      "id": "proj-capextreme",
+      "title": "CapeXtreme Web Scraping App",
+      "year": "2026",
+      "tag": "Top 30 / ~370",
+      "categories": [
+        "ai",
+        "web"
+      ],
+      "description": "Pivoted into the Web Scraping domain at a 24-hour national hackathon, resolving final-hour errors with a breakthrough approach before judging.",
+      "role": "Architecture pivot & rapid debugging lead",
+      "techChips": [
+        "Web Scraping",
+        "Rapid Build",
+        "National Level"
+      ],
+      "modal": {
+        "meta": [
+          "2026",
+          "CapeXtreme 24-Hour National",
+          "AI · Web"
+        ],
+        "subtitle": "My role: Technical breakthrough & rapid debugging lead",
+        "paragraphs": [
+          "Selected among just 30 teams out of roughly 370 applicants for the CapeXtreme 24-Hour National Level Hackathon."
+        ],
+        "bullets": [
+          "Pivoted at the venue into a completely new domain—Web Scraping—and built an early prototype that impressed mentors (\"Go ahead, it's too good\").",
+          "Overcame persistent system errors and time pressure by devising a new technical approach that got the application ready 2 minutes before final judging.",
+          "Built with teammates Shernika S.S, Priya Dharshan K, Hafeela Fathima S, and Shibani M."
+        ],
+        "link": null,
+        "chips": [
+          "Web Scraping",
+          "Top 30 of ~370",
+          "Rapid Prototyping",
+          "National Hackathon"
+        ],
+        "closing": ""
+      }
+    },
+    {
+      "id": "proj-dream2reality",
+      "title": "Dream2Reality Winning Prototype",
+      "year": "2026",
+      "tag": "1st Prize",
+      "categories": [
+        "iot"
+      ],
+      "description": "Practical real-world innovation validated through the Dream2Reality Idea Validation Workshop and awarded 1st Prize at SXCCE.",
+      "role": "Winning team builder & pitch presenter",
+      "techChips": [
+        "Product Design",
+        "Validation",
+        "1st Prize"
+      ],
+      "modal": {
+        "meta": [
+          "2026",
+          "1st Prize Winner",
+          "Product Design"
+        ],
+        "subtitle": "My role: Winning team builder & product pitch presenter",
+        "paragraphs": [
+          "Winning entry at the Dream2Reality – Idea Competition (supported by Atlas Copco Group, Trident, and PSG STEP) hosted at St. Xavier's Catholic College of Engineering."
+        ],
+        "bullets": [
+          "Refined and validated the product idea at the Dream2Reality Idea Validation Workshop with Pradeep Manoj Sir.",
+          "Built and pitched alongside teammates Ariya Sree S, Shernika S.S, and Haris Aswath under the mentorship of Dr. Geo Jenefer."
+        ],
+        "link": null,
+        "chips": [
+          "1st Prize",
+          "Idea Validation",
+          "Real-Time Implementation",
+          "SXCCE"
+        ],
+        "closing": "Participation Certificate → Appreciation Certificate → 1st Prize."
+      }
+    },
+    {
+      "id": "proj-funzone",
+      "title": "IntelliTech 2026 FunZone",
+      "year": "2026",
+      "tag": "Science & Tech Expo",
+      "categories": [
+        "ai",
+        "iot",
+        "web"
+      ],
+      "description": "Interactive gesture-controlled Fruit Ninja & Hill Climb car games, computer-vision Invisible Cloak, and cardboard steering-wheel racing setup.",
+      "role": "Interactive game developer & department exhibitor",
+      "techChips": [
+        "Computer Vision",
+        "Hand Gestures",
+        "Hardware"
+      ],
+      "modal": {
+        "meta": [
+          "2026",
+          "IntelliTech 2026",
+          "AI · IoT · Games"
+        ],
+        "subtitle": "My role: Interactive game developer & science exhibition presenter",
+        "paragraphs": [
+          "Designed and ran the Department of Information Technology \"FunZone\" and welcome board at IntelliTech 2026—making technology intuitive and exciting for visiting school students."
+        ],
+        "bullets": [
+          "Gesture-controlled Fruit Ninja (camera + hand movements) and Hand-Gesture Hill Climbing Car Game (accelerator & brake with no keyboard).",
+          "Computer-vision Invisible Cloak illusion, Steering-Based Car Game (cardboard steering wheel + mouse), Football Game, and interactive Tech & Logo Quizzes."
+        ],
+        "link": null,
+        "chips": [
+          "Computer Vision",
+          "Hand-Gesture Games",
+          "Interactive Hardware",
+          "STEM Outreach"
+        ],
+        "closing": ""
+      }
+    }
+  ],
+  "achievements": {
+    "spotlights": [
+      {
+        "id": "spot-dream2reality",
+        "icon": "trophy",
+        "dateTag": "2026",
+        "label": "SPOTLIGHT · 1ST PRIZE",
+        "title": "1st Prize, Dream2Reality Idea Competition",
+        "description": "CSR initiative supported by Atlas Copco Group, Trident, and PSG STEP at St. Xavier's Catholic College of Engineering. Turned months of hackathon experience into a 1st Prize win with teammates Ariya Sree S, Shernika S.S, and Haris Aswath.",
+        "modal": {
+          "meta": [
+            "Spotlight",
+            "2026",
+            "1st Prize"
+          ],
+          "subtitle": "CSR initiative supported by Atlas Copco Group, Trident & PSG STEP · Conducted at SXCCE",
+          "paragraphs": [
+            "Secured 1st Prize in the Dream2Reality – Idea Competition conducted at St. Xavier's Catholic College of Engineering. Although we didn't spend weeks preparing specifically for this single event, every earlier hackathon—mistakes, rejections, last-minute pivots, and late-night discussions—prepared us to win.",
+            "Guided by Department Hackathon Cell Coordinator Dr. Geo Jenefer and built alongside amazing teammates Ariya Sree S, Shernika S.S, and Haris Aswath."
+          ],
+          "bullets": [
+            "Attended the Dream2Reality Idea Validation Workshop mentored by Pradeep Manoj Sir prior to the finale.",
+            "Progressed from Participation Certificate → Appreciation Certificate → 1st Prize.",
+            "Supported by Atlas Copco Group, Trident, and PSG STEP."
+          ],
+          "chips": [
+            "1st Prize",
+            "Idea Validation",
+            "Teamwork",
+            "SXCCE"
+          ],
+          "closing": "Keep participating. Keep learning. Keep improving. Trust the process."
+        }
+      },
+      {
+        "id": "spot-brigitz",
+        "icon": "award",
+        "dateTag": "2026–27",
+        "label": "SPOTLIGHT · STUDENT LEADERSHIP",
+        "title": "Joint Secretary, BRIGITZ Association of IT",
+        "description": "Selected as Joint Secretary of the BRIGITZ Association during the Department of IT Inauguration at SXCCE—leading department initiatives, coordinating WWW Day competitions, and supporting TECHBETA 2026.",
+        "modal": {
+          "meta": [
+            "Spotlight",
+            "2026–27",
+            "Leadership"
+          ],
+          "subtitle": "Department of Information Technology · St. Xavier's Catholic College of Engineering",
+          "paragraphs": [
+            "Stepped into my first official leadership position in the BRIGITZ Association during our Department Inauguration—built through behind-the-scenes planning, late-night coordination, and teamwork.",
+            "Worked alongside Secretary Altrin Benser, Treasurer Absara C.S, Joint Treasurer Shernika S.S, and the entire BRIGITZ team to run department-level technical initiatives."
+          ],
+          "bullets": [
+            "Co-coordinated the WWW Day technical competition—a 1-hour Figma/Canva webpage recreation challenge.",
+            "Managed event flow, competition rules, participant coordination, time management, and on-the-spot decisions.",
+            "Supported TECHBETA 2026 National Level Technical Symposium under BRIGITZ."
+          ],
+          "chips": [
+            "Joint Secretary",
+            "BRIGITZ IT",
+            "Event Coordination",
+            "WWW Day",
+            "TECHBETA 2026"
+          ],
+          "closing": "Plan clearly, take ownership, and grow together as a team."
+        }
+      }
+    ],
+    "stats": [
+      {
+        "target": 1,
+        "prefix": "",
+        "suffix": "st Prize",
+        "label": "Dream2Reality Idea Competition"
+      },
+      {
+        "target": 1,
+        "prefix": "",
+        "suffix": "st Prize",
+        "label": "10-Member Cross-Domain Win"
+      },
+      {
+        "target": 30,
+        "prefix": "",
+        "suffix": " / 370",
+        "label": "CapeXtreme National Hackathon"
+      },
+      {
+        "target": 799,
+        "prefix": "",
+        "suffix": "",
+        "label": "LinkedIn followers & network"
+      }
+    ],
+    "milestones": [
+      {
+        "category": "awards",
+        "date": "2026",
+        "title": "1st Prize, Dream2Reality Idea Competition",
+        "description": "Won 1st Prize at SXCCE in the CSR initiative supported by Atlas Copco Group, Trident, and PSG STEP."
+      },
+      {
+        "category": "awards",
+        "date": "2026",
+        "title": "1st Prize — Cross-Domain 10-Member Team Win",
+        "description": "Stepped outside core technical domains with a 10-member team to prepare together and win 1st Prize."
+      },
+      {
+        "category": "hackathons",
+        "date": "2026",
+        "title": "BYTATHON 2026 — 24-Hour Hackathon at NICHE",
+        "description": "Built an AgriTech solution to improve farmer digital accessibility and reduce post-harvest food spoilage."
+      },
+      {
+        "category": "hackathons",
+        "date": "18–19 Sep 2026",
+        "title": "YUKTHI National Hackathon 2026 (Team Seven)",
+        "description": "Competed as Team Seven at Baselios Mathews II College of Engineering (BMCE), Sasthamcotta."
+      },
+      {
+        "category": "hackathons",
+        "date": "2026",
+        "title": "SIH 2026 Internal Hackathon — Shortlisted Team",
+        "description": "Shortlisted at SXCCE for Smart India Hackathon 2026 under Problem Statement PS SIH26025."
+      },
+      {
+        "category": "hackathons",
+        "date": "2026",
+        "title": "MSME Hackathon 6.0 — Emergency Shadow Network",
+        "description": "Built a local-first Wi-Fi, LoRa mesh, and AI rescue intelligence platform for disaster zones."
+      },
+      {
+        "category": "hackathons",
+        "date": "2026",
+        "title": "Hackathon 360° 4.0 — Cleared Round 1 (Biz AI)",
+        "description": "Cleared Round 1 in an international-level online hackathon with the AI business solution \"Biz AI\"."
+      },
+      {
+        "category": "hackathons",
+        "date": "2026",
+        "title": "CapeXtreme — Top 30 of ~370 Teams",
+        "description": "Selected for the 24-hour national hackathon; delivered a working Web Scraping prototype 2 minutes before judging."
+      },
+      {
+        "category": "hackathons",
+        "date": "2026",
+        "title": "IEEE SSCS Arduino Proficiency Challenge",
+        "description": "Built Smart Home IoT-based automation with Arduino, ESP32, servo motors, and ML drying estimation."
+      },
+      {
+        "category": "leadership",
+        "date": "2026–27",
+        "title": "Joint Secretary, BRIGITZ Association of IT",
+        "description": "Installed during the Department of IT Inauguration to coordinate events, technical activities, and teamwork."
+      },
+      {
+        "category": "leadership",
+        "date": "2026",
+        "title": "Student Coordinator, WWW Day Technical Competition",
+        "description": "Organized the 1-hour Figma/Canva webpage recreation challenge under the Department of IT association."
+      },
+      {
+        "category": "leadership",
+        "date": "2026",
+        "title": "Project Expo 2K26 & TECHBETA 2026 Team",
+        "description": "Organized and presented at Project Expo 2K26 (IEEE SXCCE) and supported TECHBETA 2026 under BRIGITZ."
+      },
+      {
+        "category": "leadership",
+        "date": "2026",
+        "title": "IntelliTech 2026 — FunZone & Welcome Board",
+        "description": "Co-designed the IT welcome board and built gesture & computer-vision games for visiting school students."
+      },
+      {
+        "category": "learning",
+        "date": "2026",
+        "title": "30-Day Full Stack Internship — EIT LLP",
+        "description": "Completed 15 days onsite + 15 days online training in Java, Spring, Spring Security, and cybersecurity concepts."
+      },
+      {
+        "category": "learning",
+        "date": "2026",
+        "title": "Dream2Reality Idea Validation Workshop",
+        "description": "Presented product idea and received real-time validation guidance from Pradeep Manoj Sir at SXCCE."
+      },
+      {
+        "category": "learning",
+        "date": "2026",
+        "title": "CapeStart India Industrial Visit",
+        "description": "Visited CapeStart India with the Department of IT for industry exposure and technical interaction."
+      },
+      {
+        "category": "hackathons",
+        "date": "2025",
+        "title": "SIH 2025 Internal Hackathon — Top 50 Teams",
+        "description": "Selected among 50 teams representing St. Xavier's Catholic College of Engineering for SIH 2025."
+      },
+      {
+        "category": "hackathons",
+        "date": "2025",
+        "title": "IEEE MOVE-A-THON 2025",
+        "description": "Developed and submitted the Hybrid WiFi–LoRa Emergency Shadow Network concept with Team Shadow Net."
+      },
+      {
+        "category": "learning",
+        "date": "2025",
+        "title": "TechTide'25 — Certificate of Participation",
+        "description": "Presented at the Intra-College Idea Presentation Competition (\"Secure and Smart\") by SXCCE Hackathon Cell."
+      }
+    ],
+    "certifications": [
+      {
+        "title": "Full Stack Development (Java, Spring & Spring Security)",
+        "detail": "30-day internship at Ethical Intelligent Technologies LLP"
+      },
+      {
+        "title": "Introduction to Cyber Security",
+        "detail": "SkillUp by Simplilearn"
+      },
+      {
+        "title": "Git Version Control Training",
+        "detail": "Branching, collaboration, and code management"
+      }
+    ]
+  },
+  "education": {
+    "label": "DEPARTMENT OF IT · NAGERCOIL, TAMIL NADU",
+    "degree": "B.Tech Information Technology",
+    "institution": "St. Xavier's Catholic College of Engineering (SXCCE)",
+    "bullets": [
+      "Joint Secretary, BRIGITZ Association of IT",
+      "Core hackathon builder — SIH 2025/2026, CapeXtreme, YUKTHI 2026, BYTATHON 2026 & MSME Hackathon 6.0",
+      "Event coordinator & exhibitor — WWW Day, TECHBETA 2026, Project Expo 2K26 & IntelliTech 2026"
+    ],
+    "focusAreas": [
+      "Java & Spring Boot",
+      "Spring Security",
+      "AI-Powered Software",
+      "IoT & LoRa Mesh",
+      "Freelance Development",
+      "Hackathons & Ideathons"
+    ]
+  },
+  "gallery": [
+    {
+      "src": "assets/images/gallery/gallery-18.jpg",
+      "alt": "Haris Aniruth and teammates receiving 1st Prize on stage at the Dream2Reality Idea Competition",
+      "caption": "Dream2Reality 1st Prize · Sep 2026",
+      "lightboxTitle": "Dream2Reality 2026 — 1st Prize",
+      "lightboxCaption": "Winning 1st Prize on stage at St. Xavier's Catholic College of Engineering (24 Sep 2026)"
+    },
+    {
+      "src": "assets/images/gallery/gallery-17.jpg",
+      "alt": "Haris Aniruth and teammates pitching their prototype at St. Xavier's Catholic College of Engineering",
+      "caption": "Dream2Reality Pitch · Sep 2026",
+      "lightboxTitle": "Dream2Reality Pitch & Review",
+      "lightboxCaption": "Presenting our product idea and prototype with teammates at SXCCE (24 Sep 2026)"
+    },
+    {
+      "src": "assets/images/gallery/gallery-03.jpg",
+      "alt": "Haris Aniruth and teammates presenting Emergency Shadow Network dashboards on laptops at Project Expo 2K26",
+      "caption": "Project Expo 2K26 Team",
+      "lightboxTitle": "Project Expo 2K26 — Emergency Shadow Network",
+      "lightboxCaption": "Haris Aniruth and teammates presenting the Emergency Shadow Network at the IEEE Student Branch Project Expo"
+    },
+    {
+      "src": "assets/images/gallery/gallery-04.jpg",
+      "alt": "Haris Aniruth with mentor Mr. Rafiq Ahamed and teammates during the Ethical Intelligent Technologies LLP internship",
+      "caption": "EIT Internship · Mentor",
+      "lightboxTitle": "EIT Internship & Mentor Session",
+      "lightboxCaption": "With Mr. Rafiq Ahamed, CEO of Ethical Intelligent Technologies LLP, and teammates"
+    },
+    {
+      "src": "assets/images/gallery/gallery-05.jpg",
+      "alt": "BRIGITZ Association of IT office bearers including Haris Aniruth with faculty on stage at SXCCE",
+      "caption": "BRIGITZ · Dept. of IT",
+      "lightboxTitle": "BRIGITZ Association of IT",
+      "lightboxCaption": "BRIGITZ Department of Information Technology office bearers with faculty and guests at SXCCE"
+    },
+    {
+      "src": "assets/images/gallery/gallery-16.jpg",
+      "alt": "Haris Aniruth collaborating with teammates around laptops during a live hackathon sprint",
+      "caption": "Hackathon Team Sprint",
+      "lightboxTitle": "Hackathon Team Sprint",
+      "lightboxCaption": "Collaborating around laptops during a 24-hour hackathon build sprint"
+    },
+    {
+      "src": "assets/images/gallery/gallery-14.jpg",
+      "alt": "Wiring sensors and servo motors for the Smart Home Automation IoT prototype",
+      "caption": "Smart Home IoT Build",
+      "lightboxTitle": "Smart Home IoT Prototype",
+      "lightboxCaption": "Wiring sensors and servo actuators for the IEEE SSCS Arduino Proficiency Challenge Smart Home model"
+    },
+    {
+      "src": "assets/images/gallery/gallery-15.jpg",
+      "alt": "BRIGITZ 3rd Installation Ceremony on stage at St. Xavier's Catholic College of Engineering",
+      "caption": "BRIGITZ Installation",
+      "lightboxTitle": "BRIGITZ 3rd Installation Ceremony",
+      "lightboxCaption": "Department of Information Technology BRIGITZ 3rd Installation Ceremony on stage at SXCCE"
+    }
+  ],
+  "contact": {
+    "description": "I am open to Java backend development, AI-powered software projects, freelance collaborations, and software engineering internships.",
+    "linkedinUrl": "https://www.linkedin.com/in/aniruth17/",
+    "linkedinLabel": "linkedin.com/in/aniruth17",
+    "githubUrl": "https://github.com/Aniruthgithu",
+    "githubLabel": "github.com/Aniruthgithu",
+    "roles": "Java Developer · AI Software Developer · Freelancer",
+    "position": "Joint Secretary, BRIGITZ Association of IT",
+    "college": "St. Xavier's Catholic College of Engineering",
+    "location": "Nagercoil, Tamil Nadu",
+    "disclaimer": "Submitting the form copies your formatted message to the clipboard and opens a direct link to message Haris Aniruth on LinkedIn."
+  }
+}
