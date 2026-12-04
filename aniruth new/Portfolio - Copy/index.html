@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haris Aniruth — Portfolio</title>
+  <meta name="description" content="Portfolio of Haris Aniruth — Java Developer, AI-Powered Software Developer, Freelancer, and Joint Secretary at BRIGITZ Association of IT, SXCCE.">
+
+  <!-- Set theme and splash state before first paint to prevent any flash -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeKey = 'aniruth-theme-choice';
+      var splashKey = 'aniruth-splash-shown';
+      var savedTheme = null;
+      var splashShown = false;
+
+      try {
+        savedTheme = localStorage.getItem(themeKey);
+      } catch (e) {}
+
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var activeTheme = (savedTheme === 'dark' || savedTheme === 'light')
+        ? savedTheme
+        : (prefersDark ? 'dark' : 'light');
+
+      root.setAttribute('data-theme', activeTheme);
+      root.classList.add(activeTheme === 'dark' ? 'theme-dark' : 'theme-light');
+
+      try {
+        splashShown = sessionStorage.getItem(splashKey) === 'true';
+      } catch (e) {}
+
+      if (!splashShown) {
+        root.classList.add('splash-active', 'splash-scroll-lock');
+      } else {
+        root.classList.add('home-revealed');
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts: Bricolage Grotesque & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Site-wide Animated Bubble Background -->
+  <div id="bubble-bg" class="bubble-bg" aria-hidden="true"></div>
+
+  <!-- Intro Splash Screen -->
+  <div id="intro-splash" class="intro-splash" role="status" aria-live="polite" aria-label="Welcome to the portfolio of Haris Aniruth">
+    <div class="intro-splash-inner">
+      <p class="intro-splash-text">
+        <span id="splash-typed"></span><span class="intro-splash-caret" id="splash-caret" aria-hidden="true">|</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner container">
+      <div class="brand">
+        <a href="#hero" class="brand-link" aria-label="Haris Aniruth Home">
+          <span class="brand-name">Haris Aniruth</span><span class="accent-dot">.</span>
+        </a>
+      </div>
+
+      <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
+        <a href="#about" class="nav-item">About</a>
+        <a href="#experience" class="nav-item">Experience</a>
+        <a href="#projects" class="nav-item">Projects</a>
+        <a href="#achievements" class="nav-item">Achievements</a>
+        <a href="#education" class="nav-item">Education</a>
+        <a href="#gallery" class="nav-item">Images</a>
+        <a href="#contact" class="nav-item">Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="theme-switch-wrapper" role="group" aria-label="Theme selector">
+          <button type="button" class="theme-btn" id="theme-light-btn" aria-pressed="false" title="Switch to Light Theme">
+            <svg class="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span>Light</span>
+          </button>
+          <button type="button" class="theme-btn" id="theme-dark-btn" aria-pressed="false" title="Switch to Dark Theme">
+            <svg class="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span>Dark</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Hero Section -->
+    <section class="section hero-section" id="hero">
+      <div class="deco-circle deco-hero-1" aria-hidden="true"></div>
+      <div class="deco-circle deco-hero-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <div class="badge-pill">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Java &amp; AI Developer · B.Tech IT
+          </div>
+          <h1 class="hero-heading">
+            Hi, I'm <span class="text-accent">Haris Aniruth</span>. I build Java backends, AI apps &amp; IoT systems.
+          </h1>
+          <p class="hero-desc">
+            A Java Developer, AI-powered software developer, and freelancer studying Information Technology at SXCCE, serving as Joint Secretary of the BRIGITZ Association of IT. I build resilient IoT networks, full-stack Spring applications, and AI solutions across national hackathons and real-world challenges.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary" id="btn-hire-me">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>Hire me</span>
+            </a>
+            <a href="#projects" class="btn btn-surface">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+              <span>View Projects</span>
+            </a>
+            <a href="https://www.linkedin.com/in/aniruth17/" target="_blank" rel="noopener noreferrer" class="btn btn-surface">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrapper">
+          <div class="photo-frame">
+            <div class="photo-inner">
+              <!-- Portrait photo with graceful monogram fallback -->
+              <img src="photo.jpg" alt="Haris Aniruth — Portrait" class="photo-img" id="profile-img" onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';">
+              <div class="photo-placeholder" id="photo-fallback">
+                <span class="photo-monogram-ring" aria-hidden="true">
+                  <span class="photo-letter">HA</span>
+                </span>
+                <span class="photo-fallback-name">Haris Aniruth</span>
+                <span class="photo-label">Java · AI · Full-Stack Developer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+      <div class="deco-circle deco-about" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">About</h2>
+          <div class="accent-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="about-card card reveal">
+          <p class="about-text">
+            I'm an Information Technology student at St. Xavier's Catholic College of Engineering (SXCCE), Nagercoil, working as a Java Developer, AI-powered software developer, and freelancer. During my 30-day full-stack internship at Ethical Intelligent Technologies LLP, I learned to understand the logic behind every line of code—constantly asking "Why?" across client-to-database workflows, Java Spring Security, and web threat defense.
+          </p>
+          <p class="about-text">
+            Outside class, I serve as Joint Secretary of the BRIGITZ Association of IT, organizing department events and technical challenges. Alongside my teammates, I've won 1st Prize at the Dream2Reality Idea Competition and built solutions for BYTATHON 2026, YUKTHI National Hackathon 2026, MSME Hackathon 6.0, Hackathon 360° 4.0, CapeXtreme, and Smart India Hackathon (2025 &amp; 2026).
+          </p>
+          <div class="chips-group">
+            <span class="chip">Java</span>
+            <span class="chip">Java Spring &amp; Security</span>
+            <span class="chip">AI-Powered Apps</span>
+            <span class="chip">Full-Stack Web</span>
+            <span class="chip">IoT &amp; ESP32</span>
+            <span class="chip">LoRa Mesh</span>
+            <span class="chip">Arduino</span>
+            <span class="chip">Web Scraping</span>
+            <span class="chip">Cybersecurity Basics</span>
+            <span class="chip">Git &amp; Version Control</span>
+            <span class="chip">Figma · Canva</span>
+          </div>
+        </div>
+
+        <div class="stats-marquee" aria-label="Key achievements summary">
+          <div class="stats-grid reveal-stagger">
+            <div class="stat-card card reveal">
+              <div class="stat-value">
+                <span class="stat-counter" data-target="1" data-suffix="st Prize">1st Prize</span>
+              </div>
+              <div class="stat-label">Dream2Reality Idea Competition</div>
+            </div>
+            <div class="stat-card card reveal">
+              <div class="stat-value">
+                <span class="stat-counter" data-target="30" data-suffix=" Days">30 Days</span>
+              </div>
+              <div class="stat-label">Java &amp; Full-Stack Internship @ EIT</div>
+            </div>
+            <div class="stat-card card reveal">
+              <div class="stat-value">
+                <span class="stat-counter" data-target="30" data-suffix=" of 370">30 of 370</span>
+              </div>
+              <div class="stat-label">Teams selected at CapeXtreme</div>
+            </div>
+            <div class="stat-card card reveal">
+              <div class="stat-value">
+                <span class="stat-counter" data-target="8" data-suffix="+">8+</span>
+              </div>
+              <div class="stat-label">Hackathons, expos &amp; idea contests</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section experience-section" id="experience">
+      <div class="deco-circle deco-exp" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Experience</h2>
+          <div class="accent-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="experience-layout">
+          <!-- Vertical Timeline (Newest First) -->
+          <div class="timeline" id="experience-timeline">
+            <div class="timeline-line" aria-hidden="true"></div>
+
+            <!-- 1. Joint Secretary, BRIGITZ (Highlighted) -->
+            <article class="timeline-item reveal">
+              <span class="timeline-dot timeline-dot-highlight" aria-hidden="true"></span>
+              <div class="card exp-card exp-card-highlight">
+                <div class="exp-header">
+                  <span class="date-tag">2026–27</span>
+                  <span class="highlight-badge">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    <span>Leadership · BRIGITZ Association of IT</span>
+                  </span>
+                </div>
+                <h3 class="card-title">Joint Secretary, BRIGITZ Association of IT (SXCCE)</h3>
+                <ul class="bullet-list">
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Installed as Joint Secretary during the Department of IT Inauguration, marking my first leadership office in the association.</span>
+                  </li>
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Collaborated with Secretary Altrin Benser, Treasurer Absara C.S, Joint Treasurer Shernika S.S, and the BRIGITZ team to plan and deliver the department inauguration and TECHBETA 2026 National Level Technical Symposium.</span>
+                  </li>
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Served as Student Coordinator for the WWW Day technical competition—designing rules, event flow, and timing for a 1-hour Figma/Canva webpage recreation challenge.</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 2. Freelance Software Developer -->
+            <article class="timeline-item reveal">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="card exp-card">
+                <div class="exp-header">
+                  <span class="date-tag">Ongoing</span>
+                  <span class="card-label">FREELANCE · SOFTWARE</span>
+                </div>
+                <h3 class="card-title">Freelance Java &amp; AI-Powered Software Developer</h3>
+                <ul class="bullet-list">
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Developing Java backend services, secure authentication workflows, and AI-powered web tools focused on practical, real-world usability.</span>
+                  </li>
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Delivering rapid prototypes using full-stack development, web scraping, and AI integration workflows.</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 3. Full Stack Intern, Ethical Intelligent Technologies LLP -->
+            <article class="timeline-item reveal">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="card exp-card">
+                <div class="exp-header">
+                  <span class="date-tag">30-day internship · 2026</span>
+                  <span class="card-label">INTERN · JAVA &amp; SECURITY</span>
+                </div>
+                <h3 class="card-title">Full Stack Development Intern @ Ethical Intelligent Technologies LLP (EIT)</h3>
+                <ul class="bullet-list">
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Completed 15 days of onsite training followed by 15 days of online learning with a strong focus on Java, Java Spring, and Java Spring Security.</span>
+                  </li>
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Built end-to-end client-to-database web workflows, backend authentication, and secure application design exercises.</span>
+                  </li>
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Explored cybersecurity topics including malware, man-in-the-middle (MITM) attacks, and proxy servers under CEO Mr. Rafiq Ahamed and the EIT team.</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 4. Project Expo & Technical Exhibition Organizer -->
+            <article class="timeline-item reveal">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="card exp-card">
+                <div class="exp-header">
+                  <span class="date-tag">2025–2026</span>
+                  <span class="card-label">ORGANIZER &amp; EXHIBITOR · SXCCE</span>
+                </div>
+                <h3 class="card-title">Organizer &amp; Exhibitor, Project Expo 2K26 &amp; IntelliTech 2026</h3>
+                <ul class="bullet-list">
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Supported the organizing side and presented the Hybrid Wi-Fi LoRa Emergency Shadow Network at Project Expo 2K26 (IEEE Student Branch, SXCCE).</span>
+                  </li>
+                  <li>
+                    <span class="bullet-dot" aria-hidden="true"></span>
+                    <span>Co-crafted the Department of IT welcome board and built interactive gesture &amp; computer-vision games for the IntelliTech 2026 FunZone for visiting school students.</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right Card: Soft Skills -->
+          <div class="card exp-card soft-skills-card reveal">
+            <h3 class="card-title">Soft Skills</h3>
+            <div class="chips-group">
+              <span class="chip">Leadership</span>
+              <span class="chip">Event Coordination</span>
+              <span class="chip">Problem Solving</span>
+              <span class="chip">Team Collaboration</span>
+              <span class="chip">Rapid Prototyping</span>
+              <span class="chip">Time Management</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Projects Section -->
+    <section class="section projects-section" id="projects">
+      <div class="deco-circle deco-projects" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Selected Projects</h2>
+          <div class="accent-bar" aria-hidden="true"></div>
+        </div>
+
+        <!-- Project Filter Chips -->
+        <div class="filter-bar reveal" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-chip" data-filter="web" aria-pressed="false">Web &amp; Java</button>
+          <button type="button" class="filter-chip" data-filter="ai" aria-pressed="false">AI</button>
+          <button type="button" class="filter-chip" data-filter="iot" aria-pressed="false">IoT</button>
+        </div>
+
+        <div class="projects-grid reveal-stagger" id="projects-grid">
+          <!-- Project 1: Emergency Shadow Network -->
+          <article class="card project-card reveal modal-trigger" data-category="iot ai web" data-modal-id="proj-shadow-network" tabindex="0" role="button" aria-label="View details for Emergency Shadow Network">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">Emergency Shadow Network</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2025–2026</span>
+                  <span class="project-tag">MSME Hackathon 6.0</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                Local-first disaster communication &amp; AI rescue platform using Wi-Fi Shadow Nodes, self-healing LoRa mesh, GPS/GNSS, and an offline rescue dashboard.
+              </p>
+              <p class="project-role"><strong>My role:</strong> System architecture, mesh rescue workflow &amp; expo presenter</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">LoRa Mesh</span>
+                <span class="tech-chip">Wi-Fi</span>
+                <span class="tech-chip">GPS/GNSS</span>
+                <span class="tech-chip">Local AI</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-shadow-network">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2: Smart Home – IoT-Based Automation -->
+          <article class="card project-card reveal modal-trigger" data-category="iot ai" data-modal-id="proj-smart-home" tabindex="0" role="button" aria-label="View details for Smart Home – IoT-Based Automation">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">Smart Home – IoT Automation</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2026</span>
+                  <span class="project-tag">IEEE SSCS Challenge</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                Automated smart-home hardware featuring rain-retracting clothes drying, occupancy-driven entry/exit doors &amp; lighting, and ML drying analysis.
+              </p>
+              <p class="project-role"><strong>My role:</strong> Arduino/ESP32 automation, servo control &amp; ML estimation</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">Arduino</span>
+                <span class="tech-chip">ESP32</span>
+                <span class="tech-chip">Servo Motors</span>
+                <span class="tech-chip">ML</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-smart-home">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 3: Biz AI -->
+          <article class="card project-card reveal modal-trigger" data-category="ai web" data-modal-id="proj-bizai" tabindex="0" role="button" aria-label="View details for Biz AI">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">Biz AI</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2026</span>
+                  <span class="project-tag">Hackathon 360° 4.0</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                AI-powered smart business management platform offering intelligent automation, AI-based recommendations, inventory tracking, and analytics.
+              </p>
+              <p class="project-role"><strong>My role:</strong> Core software developer &amp; Round 1 international qualifier</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">AI</span>
+                <span class="tech-chip">Automation</span>
+                <span class="tech-chip">Analytics</span>
+                <span class="tech-chip">Web App</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-bizai">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 4: Java Spring Security Auth System -->
+          <article class="card project-card reveal modal-trigger" data-category="web" data-modal-id="proj-eit-auth" tabindex="0" role="button" aria-label="View details for Java Spring Security Web System">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">Java Spring Security Web System</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2026</span>
+                  <span class="project-tag">EIT Internship</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                Full-stack client-to-database web architecture with Java, Spring, and Spring Security focused on authentication and web threat defense.
+              </p>
+              <p class="project-role"><strong>My role:</strong> Java backend, Spring Security &amp; server workflow developer</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">Java</span>
+                <span class="tech-chip">Java Spring</span>
+                <span class="tech-chip">Spring Security</span>
+                <span class="tech-chip">SQL</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-eit-auth">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 5: AgriTech Post-Harvest Platform -->
+          <article class="card project-card reveal modal-trigger" data-category="ai web" data-modal-id="proj-bytathon-agri" tabindex="0" role="button" aria-label="View details for AgriTech Post-Harvest Solution">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">AgriTech Post-Harvest Solution</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2026</span>
+                  <span class="project-tag">BYTATHON 2026</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                24-hour hackathon solution built at NICHE to help farmers become digitally accessible and reduce food spoilage and post-harvest losses.
+              </p>
+              <p class="project-role"><strong>My role:</strong> 24-hour full-stack &amp; problem-solving teammate</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">AgriTech</span>
+                <span class="tech-chip">Web Platform</span>
+                <span class="tech-chip">24h Sprint</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-bytathon-agri">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 6: CapeXtreme Web Scraping Platform -->
+          <article class="card project-card reveal modal-trigger" data-category="ai web" data-modal-id="proj-capextreme" tabindex="0" role="button" aria-label="View details for CapeXtreme Web Scraping Prototype">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">CapeXtreme Web Scraping App</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2026</span>
+                  <span class="project-tag">Top 30 / ~370</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                Pivoted into the Web Scraping domain at a 24-hour national hackathon, resolving final-hour errors with a breakthrough approach before judging.
+              </p>
+              <p class="project-role"><strong>My role:</strong> Architecture pivot &amp; rapid debugging lead</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">Web Scraping</span>
+                <span class="tech-chip">Rapid Build</span>
+                <span class="tech-chip">National Level</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-capextreme">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 7: Dream2Reality Winning Concept -->
+          <article class="card project-card reveal modal-trigger" data-category="iot" data-modal-id="proj-dream2reality" tabindex="0" role="button" aria-label="View details for Dream2Reality Innovation Prototype">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">Dream2Reality Winning Prototype</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2026</span>
+                  <span class="project-tag">1st Prize</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                Practical real-world innovation validated through the Dream2Reality Idea Validation Workshop and awarded 1st Prize at SXCCE.
+              </p>
+              <p class="project-role"><strong>My role:</strong> Winning team builder &amp; pitch presenter</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">Product Design</span>
+                <span class="tech-chip">Validation</span>
+                <span class="tech-chip">1st Prize</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-dream2reality">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 8: IntelliTech 2026 FunZone -->
+          <article class="card project-card reveal modal-trigger" data-category="ai iot web" data-modal-id="proj-funzone" tabindex="0" role="button" aria-label="View details for IntelliTech 2026 FunZone">
+            <div>
+              <div class="project-header">
+                <h3 class="project-title">IntelliTech 2026 FunZone</h3>
+                <div class="project-meta-tags">
+                  <span class="year-tag">2026</span>
+                  <span class="project-tag">Science &amp; Tech Expo</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                Interactive gesture-controlled Fruit Ninja &amp; Hill Climb car games, computer-vision Invisible Cloak, and cardboard steering-wheel racing setup.
+              </p>
+              <p class="project-role"><strong>My role:</strong> Interactive game developer &amp; department exhibitor</p>
+            </div>
+            <div class="project-footer">
+              <div class="tech-chips">
+                <span class="tech-chip">Computer Vision</span>
+                <span class="tech-chip">Hand Gestures</span>
+                <span class="tech-chip">Hardware</span>
+              </div>
+              <button type="button" class="view-details-btn" data-modal-target="proj-funzone">
+                <span>View details</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="section achievements-section" id="achievements">
+      <div class="deco-circle deco-achieve" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Achievements</h2>
+          <div class="accent-bar" aria-hidden="true"></div>
+        </div>
+
+        <!-- Spotlight Row -->
+        <div class="spotlight-grid reveal-stagger">
+          <!-- Spotlight 1 -->
+          <article class="card spotlight-card reveal modal-trigger" data-modal-id="spot-dream2reality" tabindex="0" role="button" aria-label="View details for 1st Prize, Dream2Reality Idea Competition">
+            <div class="spotlight-top">
+              <div class="spotlight-badge-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                  <path d="M4 22h16"></path>
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+              </div>
+              <span class="date-tag">2026</span>
+            </div>
+            <div class="card-label">SPOTLIGHT · 1ST PRIZE</div>
+            <h3 class="spotlight-title">1st Prize, Dream2Reality Idea Competition</h3>
+            <p class="spotlight-desc">
+              CSR initiative supported by Atlas Copco Group, Trident, and PSG STEP at St. Xavier's Catholic College of Engineering. Turned months of hackathon experience into a 1st Prize win with teammates Ariya Sree S, Shernika S.S, and Haris Aswath.
+            </p>
+            <div class="spotlight-cta">
+              <span>Read full story</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Spotlight 2 -->
+          <article class="card spotlight-card reveal modal-trigger" data-modal-id="spot-brigitz" tabindex="0" role="button" aria-label="View details for Joint Secretary, BRIGITZ Association of IT">
+            <div class="spotlight-top">
+              <div class="spotlight-badge-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              </div>
+              <span class="date-tag">2026–27</span>
+            </div>
+            <div class="card-label">SPOTLIGHT · STUDENT LEADERSHIP</div>
+            <h3 class="spotlight-title">Joint Secretary, BRIGITZ Association of IT</h3>
+            <p class="spotlight-desc">
+              Selected as Joint Secretary of the BRIGITZ Association during the Department of IT Inauguration at SXCCE—leading department initiatives, coordinating WWW Day competitions, and supporting TECHBETA 2026.
+            </p>
+            <div class="spotlight-cta">
+              <span>Read full story</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+          </article>
+        </div>
+
+        <!-- Animated Stat Counters Row -->
+        <div class="stats-marquee" aria-label="Key achievements summary">
+          <div class="stats-grid reveal-stagger">
+            <div class="stat-card card reveal">
+              <div class="stat-value">
+                <span class="stat-counter" data-target="1" data-suffix="st Prize">1st Prize</span>
+              </div>
+              <div class="stat-label">Dream2Reality Idea Competition</div>
+            </div>
+            <div class="stat-card card reveal">
+              <div class="stat-value">
+                <span class="stat-counter" data-target="1" data-suffix="st Prize">1st Prize</span>
+              </div>
+              <div class="stat-label">10-Member Cross-Domain Win</div>
+            </div>
+            <div class="stat-card card reveal">
+              <div class="stat-value">
+                <span class="stat-counter" data-target="30" data-suffix=" / 370">30 / 370</span>
+              </div>
+              <div class="stat-label">CapeXtreme National Hackathon</div>
+            </div>
+            <div class="stat-card card reveal">
+              <div class="stat-value">
+                <span class="stat-counter" data-target="799" data-suffix="">799</span>
+              </div>
+              <div class="stat-label">LinkedIn followers &amp; network</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filterable Achievements Marquee -->
+        <div class="achieve-timeline-header reveal">
+          <h3 class="sub-section-title">Milestones &amp; Recognition</h3>
+          <div class="filter-bar" role="group" aria-label="Filter achievements by category">
+            <button type="button" class="filter-chip active" data-achieve-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-chip" data-achieve-filter="awards" aria-pressed="false">Awards</button>
+            <button type="button" class="filter-chip" data-achieve-filter="hackathons" aria-pressed="false">Hackathons</button>
+            <button type="button" class="filter-chip" data-achieve-filter="leadership" aria-pressed="false">Leadership</button>
+            <button type="button" class="filter-chip" data-achieve-filter="learning" aria-pressed="false">Learning</button>
+          </div>
+        </div>
+
+        <div class="milestones-marquee-wrapper" id="milestones-marquee" aria-label="Milestones and Recognition marquee">
+          <div class="achieve-list" id="achieve-timeline">
+            <article class="achieve-row card reveal" data-achieve-cat="awards">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Awards</span>
+                <span class="date-tag">2026</span>
+              </div>
+              <h4 class="achieve-row-title">1st Prize, Dream2Reality Idea Competition</h4>
+              <p class="achieve-row-desc">Won 1st Prize at SXCCE in the CSR initiative supported by Atlas Copco Group, Trident, and PSG STEP.</p>
+            </article>
+
+            <article class="achieve-row card reveal" data-achieve-cat="awards">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Awards</span>
+                <span class="date-tag">2026</span>
+              </div>
+              <h4 class="achieve-row-title">1st Prize — Cross-Domain 10-Member Team Win</h4>
+              <p class="achieve-row-desc">Stepped outside core technical domains with a 10-member team to prepare together and win 1st Prize.</p>
+            </article>
+
+            <article class="achieve-row card reveal" data-achieve-cat="hackathons">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Hackathons</span>
+                <span class="date-tag">2026</span>
+              </div>
+              <h4 class="achieve-row-title">BYTATHON 2026 — 24-Hour Hackathon at NICHE</h4>
+              <p class="achieve-row-desc">Built an AgriTech solution to improve farmer digital accessibility and reduce post-harvest food spoilage.</p>
+            </article>
+
+            <article class="achieve-row card reveal" data-achieve-cat="hackathons">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Hackathons</span>
+                <span class="date-tag">18–19 Sep 2026</span>
+              </div>
+              <h4 class="achieve-row-title">YUKTHI National Hackathon 2026 (Team Seven)</h4>
+              <p class="achieve-row-desc">Competed as Team Seven at Baselios Mathews II College of Engineering (BMCE), Sasthamcotta.</p>
+            </article>
+
+            <article class="achieve-row card reveal" data-achieve-cat="hackathons">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Hackathons</span>
+                <span class="date-tag">2026</span>
+              </div>
+              <h4 class="achieve-row-title">SIH 2026 Internal Hackathon — Shortlisted Team</h4>
+              <p class="achieve-row-desc">Shortlisted at SXCCE for Smart India Hackathon 2026 under Problem Statement PS SIH26025.</p>
+            </article>
+
+            <article class="achieve-row card reveal" data-achieve-cat="hackathons">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Hackathons</span>
+                <span class="date-tag">2026</span>
+              </div>
+              <h4 class="achieve-row-title">MSME Hackathon 6.0 — Emergency Shadow Network</h4>
+              <p class="achieve-row-desc">Built a local-first Wi-Fi, LoRa mesh, and AI rescue intelligence platform for disaster zones.</p>
+            </article>
+
+            <article class="achieve-row card reveal" data-achieve-cat="hackathons">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Hackathons</span>
+                <span class="date-tag">2026</span>
+              </div>
+              <h4 class="achieve-row-title">Hackathon 360° 4.0 — Cleared Round 1 (Biz AI)</h4>
+              <p class="achieve-row-desc">Cleared Round 1 in an international-level online hackathon with the AI business solution "Biz AI".</p>
+            </article>
+
+            <article class="achieve-row card reveal" data-achieve-cat="hackathons">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Hackathons</span>
+                <span class="date-tag">2026</span>
+              </div>
+              <h4 class="achieve-row-title">CapeXtreme — Top 30 of ~370 Teams</h4>
+              <p class="achieve-row-desc">Selected for the 24-hour national hackathon; delivered a working Web Scraping prototype 2 minutes before judging.</p>
+            </article>
+
+            <article class="achieve-row card reveal" data-achieve-cat="hackathons">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Hackathons</span>
+                <span class="date-tag">2026</span>
+              </div>
+              <h4 class="achieve-row-title">IEEE SSCS Arduino Proficiency Challenge</h4>
+              <p class="achieve-row-desc">Built Smart Home IoT-based automation with Arduino, ESP32, servo motors, and ML drying estimation.</p>
+            </article>
+
+            <article class="achieve-row card reveal" data-achieve-cat="leadership">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Leadership</span>
+                <span class="date-tag">2026–27</span>
+              </div>
+              <h4 class="achieve-row-title">Joint Secretary, BRIGITZ Association of IT</h4>
+              <p class="achieve-row-desc">Installed during the Department of IT Inauguration to coordinate events, technical activities, and teamwork.</p>
+            </article>
+
+            <article class="achieve-row card reveal" data-achieve-cat="leadership">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Leadership</span>
+                <span class="date-tag">2026</span>
+              </div>
+              <h4 class="achieve-row-title">Student Coordinator, WWW Day Technical Competition</h4>
+              <p class="achieve-row-desc">Organized the 1-hour Figma/Canva webpage recreation challenge under the Department of IT association.</p>
+            </article>
+
+            <article class="achieve-row card reveal" data-achieve-cat="leadership">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Leadership</span>
+                <span class="date-tag">2026</span>
+              </div>
+              <h4 class="achieve-row-title">Project Expo 2K26 &amp; TECHBETA 2026 Team</h4>
+              <p class="achieve-row-desc">Organized and presented at Project Expo 2K26 (IEEE SXCCE) and supported TECHBETA 2026 under BRIGITZ.</p>
+            </article>
+
+            <article class="achieve-row card reveal" data-achieve-cat="leadership">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Leadership</span>
+                <span class="date-tag">2026</span>
+              </div>
+              <h4 class="achieve-row-title">IntelliTech 2026 — FunZone &amp; Welcome Board</h4>
+              <p class="achieve-row-desc">Co-designed the IT welcome board and built gesture &amp; computer-vision games for visiting school students.</p>
+            </article>
+
+            <article class="achieve-row card reveal" data-achieve-cat="learning">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Learning</span>
+                <span class="date-tag">2026</span>
+              </div>
+              <h4 class="achieve-row-title">30-Day Full Stack Internship — EIT LLP</h4>
+              <p class="achieve-row-desc">Completed 15 days onsite + 15 days online training in Java, Spring, Spring Security, and cybersecurity concepts.</p>
+            </article>
+
+            <article class="achieve-row card reveal" data-achieve-cat="learning">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Learning</span>
+                <span class="date-tag">2026</span>
+              </div>
+              <h4 class="achieve-row-title">Dream2Reality Idea Validation Workshop</h4>
+              <p class="achieve-row-desc">Presented product idea and received real-time validation guidance from Pradeep Manoj Sir at SXCCE.</p>
+            </article>
+
+            <article class="achieve-row card reveal" data-achieve-cat="learning">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Learning</span>
+                <span class="date-tag">2026</span>
+              </div>
+              <h4 class="achieve-row-title">CapeStart India Industrial Visit</h4>
+              <p class="achieve-row-desc">Visited CapeStart India with the Department of IT for industry exposure and technical interaction.</p>
+            </article>
+
+            <article class="achieve-row card reveal" data-achieve-cat="hackathons">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Hackathons</span>
+                <span class="date-tag">2025</span>
+              </div>
+              <h4 class="achieve-row-title">SIH 2025 Internal Hackathon — Top 50 Teams</h4>
+              <p class="achieve-row-desc">Selected among 50 teams representing St. Xavier's Catholic College of Engineering for SIH 2025.</p>
+            </article>
+
+            <article class="achieve-row card reveal" data-achieve-cat="hackathons">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Hackathons</span>
+                <span class="date-tag">2025</span>
+              </div>
+              <h4 class="achieve-row-title">IEEE MOVE-A-THON 2025</h4>
+              <p class="achieve-row-desc">Developed and submitted the Hybrid WiFi–LoRa Emergency Shadow Network concept with Team Shadow Net.</p>
+            </article>
+
+            <article class="achieve-row card reveal" data-achieve-cat="learning">
+              <div class="achieve-row-top">
+                <span class="achieve-cat-badge">Learning</span>
+                <span class="date-tag">2025</span>
+              </div>
+              <h4 class="achieve-row-title">TechTide'25 — Certificate of Participation</h4>
+              <p class="achieve-row-desc">Presented at the Intra-College Idea Presentation Competition ("Secure and Smart") by SXCCE Hackathon Cell.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Learning Small Card -->
+        <div class="card learning-card reveal">
+          <div class="card-label">CONTINUOUS LEARNING &amp; CERTIFICATIONS</div>
+          <h3 class="card-title">Training &amp; Certifications</h3>
+          <ul class="bullet-list">
+            <li>
+              <span class="bullet-dot" aria-hidden="true"></span>
+              <span><strong>Full Stack Development (Java, Spring &amp; Spring Security)</strong> — 30-day internship at Ethical Intelligent Technologies LLP</span>
+            </li>
+            <li>
+              <span class="bullet-dot" aria-hidden="true"></span>
+              <span><strong>Introduction to Cyber Security</strong> — SkillUp by Simplilearn</span>
+            </li>
+            <li>
+              <span class="bullet-dot" aria-hidden="true"></span>
+              <span><strong>Git Version Control Training</strong> — Branching, collaboration, and code management</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education and Activities Section -->
+    <section class="section education-section" id="education">
+      <div class="deco-circle deco-edu" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Education and Activities</h2>
+          <div class="accent-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="two-col-grid reveal-stagger">
+          <!-- Left Card: Education & Leadership -->
+          <div class="card reveal">
+            <div class="card-label">DEPARTMENT OF IT · NAGERCOIL, TAMIL NADU</div>
+            <h3 class="card-title">B.Tech Information Technology</h3>
+            <p class="institution-name">St. Xavier's Catholic College of Engineering (SXCCE)</p>
+            <ul class="bullet-list">
+              <li>
+                <span class="bullet-dot" aria-hidden="true"></span>
+                <span>Joint Secretary, BRIGITZ Association of IT</span>
+              </li>
+              <li>
+                <span class="bullet-dot" aria-hidden="true"></span>
+                <span>Core hackathon builder — SIH 2025/2026, CapeXtreme, YUKTHI 2026, BYTATHON 2026 &amp; MSME Hackathon 6.0</span>
+              </li>
+              <li>
+                <span class="bullet-dot" aria-hidden="true"></span>
+                <span>Event coordinator &amp; exhibitor — WWW Day, TECHBETA 2026, Project Expo 2K26 &amp; IntelliTech 2026</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Card: Focus Areas -->
+          <div class="card reveal">
+            <h3 class="card-title">Focus Areas</h3>
+            <div class="chips-group">
+              <span class="chip">Java &amp; Spring Boot</span>
+              <span class="chip">Spring Security</span>
+              <span class="chip">AI-Powered Software</span>
+              <span class="chip">IoT &amp; LoRa Mesh</span>
+              <span class="chip">Freelance Development</span>
+              <span class="chip">Hackathons &amp; Ideathons</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section (Nav label: Images) -->
+    <section class="section gallery-section" id="gallery">
+      <div class="deco-circle deco-gallery" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Gallery</h2>
+          <div class="accent-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery-grid reveal-stagger">
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-18.jpg" data-lightbox-title="Dream2Reality 2026 — 1st Prize" data-lightbox-caption="Winning 1st Prize on stage at St. Xavier's Catholic College of Engineering (24 Sep 2026)" aria-label="View photo: Dream2Reality 2026 1st Prize">
+            <img src="gallery/gallery-18.jpg" alt="Haris Aniruth and teammates receiving 1st Prize on stage at the Dream2Reality Idea Competition" loading="lazy">
+            <figcaption class="gallery-caption">Dream2Reality 1st Prize · Sep 2026</figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-17.jpg" data-lightbox-title="Dream2Reality Pitch &amp; Review" data-lightbox-caption="Presenting our product idea and prototype with teammates at SXCCE (24 Sep 2026)" aria-label="View photo: Dream2Reality Pitch and Review">
+            <img src="gallery/gallery-17.jpg" alt="Haris Aniruth and teammates pitching their prototype at St. Xavier's Catholic College of Engineering" loading="lazy">
+            <figcaption class="gallery-caption">Dream2Reality Pitch · Sep 2026</figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-03.jpg" data-lightbox-title="Project Expo 2K26 — Emergency Shadow Network" data-lightbox-caption="Haris Aniruth and teammates presenting the Emergency Shadow Network at the IEEE Student Branch Project Expo" aria-label="View photo: Project Expo 2K26 Team Presentation">
+            <img src="gallery/gallery-03.jpg" alt="Haris Aniruth and teammates presenting Emergency Shadow Network dashboards on laptops at Project Expo 2K26" loading="lazy">
+            <figcaption class="gallery-caption">Project Expo 2K26 Team</figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-04.jpg" data-lightbox-title="EIT Internship &amp; Mentor Session" data-lightbox-caption="With Mr. Rafiq Ahamed, CEO of Ethical Intelligent Technologies LLP, and teammates" aria-label="View photo: EIT Internship and Mentor Session">
+            <img src="gallery/gallery-04.jpg" alt="Haris Aniruth with mentor Mr. Rafiq Ahamed and teammates during the Ethical Intelligent Technologies LLP internship" loading="lazy">
+            <figcaption class="gallery-caption">EIT Internship · Mentor</figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-05.jpg" data-lightbox-title="BRIGITZ Association of IT" data-lightbox-caption="BRIGITZ Department of Information Technology office bearers with faculty and guests at SXCCE" aria-label="View photo: BRIGITZ Association of IT">
+            <img src="gallery/gallery-05.jpg" alt="BRIGITZ Association of IT office bearers including Haris Aniruth with faculty on stage at SXCCE" loading="lazy">
+            <figcaption class="gallery-caption">BRIGITZ · Dept. of IT</figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-16.jpg" data-lightbox-title="Hackathon Team Sprint" data-lightbox-caption="Collaborating around laptops during a 24-hour hackathon build sprint" aria-label="View photo: Hackathon Team Sprint">
+            <img src="gallery/gallery-16.jpg" alt="Haris Aniruth collaborating with teammates around laptops during a live hackathon sprint" loading="lazy">
+            <figcaption class="gallery-caption">Hackathon Team Sprint</figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-14.jpg" data-lightbox-title="Smart Home IoT Prototype" data-lightbox-caption="Wiring sensors and servo actuators for the IEEE SSCS Arduino Proficiency Challenge Smart Home model" aria-label="View photo: Smart Home IoT Prototype">
+            <img src="gallery/gallery-14.jpg" alt="Wiring sensors and servo motors for the Smart Home Automation IoT prototype" loading="lazy">
+            <figcaption class="gallery-caption">Smart Home IoT Build</figcaption>
+          </figure>
+
+          <figure class="gallery-tile reveal gallery-trigger" tabindex="0" role="button" data-lightbox-src="gallery/gallery-15.jpg" data-lightbox-title="BRIGITZ 3rd Installation Ceremony" data-lightbox-caption="Department of Information Technology BRIGITZ 3rd Installation Ceremony on stage at SXCCE" aria-label="View photo: BRIGITZ 3rd Installation Ceremony">
+            <img src="gallery/gallery-15.jpg" alt="BRIGITZ 3rd Installation Ceremony on stage at St. Xavier's Catholic College of Engineering" loading="lazy">
+            <figcaption class="gallery-caption">BRIGITZ Installation</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="deco-circle deco-contact-1" aria-hidden="true"></div>
+      <div class="deco-circle deco-contact-2" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Contact</h2>
+          <div class="accent-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="two-col-grid reveal-stagger">
+          <!-- Left Column: Form -->
+          <div class="card contact-form-card reveal">
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Your name</label>
+                <input type="text" id="contact-name" name="name" class="form-input" placeholder="Your name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Your email</label>
+                <input type="email" id="contact-email" name="email" class="form-input" placeholder="Your email" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject" class="form-label">Subject</label>
+                <input type="text" id="contact-subject" name="subject" class="form-input" placeholder="Subject" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Message</label>
+                <textarea id="contact-message" name="message" class="form-input form-textarea" rows="4" placeholder="Write your message here..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-copy" id="send-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Copy &amp; Send Message</span>
+              </button>
+
+              <div class="form-status" id="form-status" role="alert" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <!-- Right Column: Reach me directly -->
+          <div class="card contact-direct-card reveal">
+            <h3 class="card-title">Reach me directly</h3>
+            <p class="direct-desc">
+              I am open to Java backend development, AI-powered software projects, freelance collaborations, and software engineering internships.
+            </p>
+
+            <div class="contact-details">
+              <div class="contact-item">
+                <span class="detail-label">LinkedIn:</span>
+                <a href="https://www.linkedin.com/in/aniruth17/" target="_blank" rel="noopener noreferrer" class="detail-val detail-link">linkedin.com/in/aniruth17</a>
+              </div>
+              <div class="contact-item">
+                <span class="detail-label">Roles:</span>
+                <span class="detail-val">Java Developer · AI Software Developer · Freelancer</span>
+              </div>
+              <div class="contact-item">
+                <span class="detail-label">Position:</span>
+                <span class="detail-val">Joint Secretary, BRIGITZ Association of IT</span>
+              </div>
+              <div class="contact-item">
+                <span class="detail-label">College:</span>
+                <span class="detail-val">St. Xavier's Catholic College of Engineering</span>
+              </div>
+              <div class="contact-item">
+                <span class="detail-label">Location:</span>
+                <span class="detail-val">Nagercoil, Tamil Nadu</span>
+              </div>
+            </div>
+
+            <p class="direct-disclaimer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span>Submitting the form copies your formatted message to the clipboard and opens a direct link to message Haris Aniruth on LinkedIn.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Centered Detail Modal Pop-up -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog" role="document">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="modal-meta" id="modal-meta"></div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-subtitle" id="modal-subtitle"></p>
+      <div class="modal-image-wrap" id="modal-image-wrap" hidden>
+        <img id="modal-image" src="" alt="">
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-chips" id="modal-chips"></div>
+      <p class="modal-closing" id="modal-closing"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p class="footer-text">
+        &copy; 2026 Haris Aniruth &middot; St. Xavier's Catholic College of Engineering
+      </p>
+      <a href="#hero" class="back-to-top" aria-label="Back to top">
+        <span>Back to top</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
