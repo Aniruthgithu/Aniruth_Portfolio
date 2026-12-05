@@ -392,6 +392,19 @@
     return uploadBinaryFile('resume', file.name, contentBase64, 'Resume upload');
   }
 
+  async function uploadMusicFile(file) {
+    if (file.size > 4 * 1024 * 1024) {
+      throw new Error('Audio file must be 4 MB or smaller.');
+    }
+    const contentBase64 = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('Failed to read audio file.'));
+      reader.readAsDataURL(file);
+    });
+    return uploadBinaryFile('music', file.name, contentBase64, 'Music upload');
+  }
+
   async function loadPortfolioFromApi() {
     const resp = await fetch('/api/portfolio', { cache: 'no-store' });
     const json = await parseJsonResponse(resp, 'Load portfolio');
@@ -598,12 +611,24 @@
   }
 
   function renderMusicTab() {
-    const m = portfolioData.music || { enabled: true, title: 'Midnight Focus (Ambient)', src: '', volume: 35 };
+    const m = portfolioData.music || { enabled: true, autoplay: true, title: 'Midnight Focus (Ambient)', src: '', volume: 35 };
+    const autoplayEnabled = m.autoplay !== false;
+    const musicSrc = (m.src || '').trim();
+    const previewSrc = musicSrc
+      ? (musicSrc.startsWith('assets/audio/') ? `/api/media?path=${encodeURIComponent(musicSrc)}` : musicSrc)
+      : '';
     return `
       <div class="editor-section-head">
         <div>
           <h2>Background Music Settings</h2>
-          <p>Leave Audio Source URL blank to use the built-in ambient synth, or provide an MP3 path/URL (e.g. <code>assets/audio/theme.mp3</code>).</p>
+          <p>Upload an audio file (MP3, WAV, OGG, M4A, AAC, or WebM, max 4 MB), enter a URL, or leave blank to use the built-in ambient synth.</p>
+        </div>
+        <div class="editor-header-actions">
+          <label class="btn btn-primary btn-sm upload-btn">
+            <span>Upload Music</span>
+            <input type="file" accept=".mp3,.wav,.ogg,.m4a,.aac,.webm,audio/*" id="upload-music-input" hidden>
+          </label>
+          ${musicSrc ? `<button type="button" class="btn-danger-ghost" data-action="clear-music">Clear Audio</button>` : ''}
         </div>
       </div>
 
@@ -612,6 +637,12 @@
           <label class="checkbox-row">
             <input type="checkbox" data-bind-bool="music.enabled" ${m.enabled ? 'checked' : ''}>
             <span>Show background music toggle button in site header</span>
+          </label>
+        </div>
+        <div class="form-group full-span">
+          <label class="checkbox-row">
+            <input type="checkbox" data-bind-bool="music.autoplay" ${autoplayEnabled ? 'checked' : ''}>
+            <span>Default Music ON (play automatically when visitors open or reload the site)</span>
           </label>
         </div>
         <div class="form-group">
@@ -627,7 +658,17 @@
         </div>
         <div class="form-group full-span">
           <label class="form-label">Custom Audio File Path / URL (Optional)</label>
-          <input class="form-input" placeholder="e.g. assets/audio/ambient.mp3 or https://..." data-bind="music.src" value="${esc(m.src)}">
+          <div class="portrait-upload-card">
+            <div style="flex:1;min-width:200px;">
+              <input class="form-input" placeholder="e.g. assets/audio/theme.mp3 or https://..." data-bind="music.src" value="${esc(m.src)}">
+              <p class="field-hint">Upload an audio track or paste a path/URL. Leave empty for ambient synth.</p>
+            </div>
+            <label class="btn btn-surface btn-sm upload-btn">
+              <span>Choose File</span>
+              <input type="file" accept=".mp3,.wav,.ogg,.m4a,.aac,.webm,audio/*" id="upload-music-inline-input" hidden>
+            </label>
+          </div>
+          ${previewSrc ? `<audio controls preload="metadata" src="${esc(previewSrc)}" style="width:100%;margin-top:10px;"></audio>` : ''}
         </div>
       </div>
     `;
@@ -1128,6 +1169,10 @@
           <input class="form-input" type="email" placeholder="you@example.com" data-bind="contact.email" value="${esc(c.email || '')}">
         </div>
         <div class="form-group">
+          <label class="form-label">Phone (Optional)</label>
+          <input class="form-input" type="tel" placeholder="83300370670" data-bind="contact.phone" value="${esc(c.phone || '')}">
+        </div>
+        <div class="form-group">
           <label class="form-label">Roles</label>
           <input class="form-input" data-bind="contact.roles" value="${esc(c.roles)}">
         </div>
@@ -1307,6 +1352,27 @@
           await savePortfolioToApi();
         } catch (err) {
           showStatus('admin-save-status', err.message || 'Resume upload failed.', 'error');
+        } finally {
+          t.value = '';
+        }
+      } else if ((t.id === 'upload-music-input' || t.id === 'upload-music-inline-input') && t.files && t.files[0]) {
+        const file = t.files[0];
+        try {
+          showStatus('admin-save-status', `Uploading ${file.name}...`, 'success');
+          const result = await uploadMusicFile(file);
+          if (!portfolioData.music || typeof portfolioData.music !== 'object') {
+            portfolioData.music = { enabled: true, title: 'Portfolio Theme', src: '', volume: 45 };
+          }
+          portfolioData.music.enabled = true;
+          portfolioData.music.src = result.path;
+          if (!portfolioData.music.title) {
+            portfolioData.music.title = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim() || 'Portfolio Theme';
+          }
+          markDirty();
+          renderEditor();
+          await savePortfolioToApi();
+        } catch (err) {
+          showStatus('admin-save-status', err.message || 'Music upload failed.', 'error');
         } finally {
           t.value = '';
         }
@@ -1499,6 +1565,9 @@
           return;
         case 'clear-resume':
           portfolioData.profile.resumeUrl = '';
+          break;
+        case 'clear-music':
+          if (portfolioData.music) portfolioData.music.src = '';
           break;
         default:
           return;

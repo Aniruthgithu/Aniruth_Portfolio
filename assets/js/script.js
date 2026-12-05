@@ -1540,9 +1540,11 @@ function applyPortfolioData(data) {
 
     const details = document.getElementById('contact-details');
     if (details) {
+      const phoneVal = c.phone !== undefined ? String(c.phone).trim() : '83300370670';
       const items = [
         { label: 'LinkedIn:', href: normalizeUrl(c.linkedinUrl, 'https://www.linkedin.com/in/aniruth17/'), text: c.linkedinLabel || 'linkedin.com/in/aniruth17' },
         { label: 'GitHub:', href: normalizeUrl(c.githubUrl, 'https://github.com/Aniruthgithu'), text: c.githubLabel || 'github.com/Aniruthgithu' },
+        phoneVal ? { label: 'Phone:', href: `tel:${phoneVal.replace(/[^+\d]/g, '')}`, text: phoneVal } : null,
         c.email ? { label: 'Email:', href: `mailto:${c.email}`, text: c.email } : null,
         { label: 'Roles:', text: c.roles || '' },
         { label: 'Position:', text: c.position || '' },
@@ -1576,6 +1578,7 @@ function initMusicPlayer(config) {
 
   const settings = {
     enabled: config && typeof config.enabled === 'boolean' ? config.enabled : true,
+    autoplay: config && typeof config.autoplay === 'boolean' ? config.autoplay : true,
     title: (config && config.title) || 'Portfolio Theme',
     src: config && typeof config.src === 'string' ? config.src.trim() : 'assets/audio/theme.mp3',
     volume: config && typeof config.volume === 'number' ? Math.max(0, Math.min(100, config.volume)) : 45
@@ -1590,6 +1593,9 @@ function initMusicPlayer(config) {
   btn.title = `Background Music: ${settings.title}`;
 
   let isPlaying = false;
+  let isStarting = false;
+  let userToggled = false;
+  let pendingGestureHandler = null;
   let useExternalAudio = Boolean(settings.src && audioEl);
   let audioCtx = null;
   let masterGain = null;
@@ -1597,14 +1603,54 @@ function initMusicPlayer(config) {
   let activeNodes = [];
 
   if (useExternalAudio && audioEl) {
+    audioEl.dataset.mf = '';
     audioEl.src = settings.src;
     audioEl.volume = settings.volume / 100;
+    audioEl.autoplay = settings.autoplay;
     audioEl.addEventListener('error', () => {
+      const rawSrc = settings.src || '';
+      if (!audioEl.dataset.mf && rawSrc.startsWith('assets/audio/')) {
+        audioEl.dataset.mf = '1';
+        audioEl.src = `/api/media?path=${encodeURIComponent(rawSrc)}`;
+        if (isPlaying || (settings.autoplay && !userToggled)) {
+          audioEl.play().then(() => {
+            isPlaying = true;
+            removeGestureListeners();
+            updateButtonUi();
+          }).catch(() => {});
+        }
+        return;
+      }
       useExternalAudio = false;
       if (isPlaying) {
         startAmbientSynth();
       }
     });
+  }
+
+  function removeGestureListeners() {
+    if (!pendingGestureHandler) return;
+    document.removeEventListener('click', pendingGestureHandler, true);
+    document.removeEventListener('touchend', pendingGestureHandler, true);
+    document.removeEventListener('keydown', pendingGestureHandler, true);
+    pendingGestureHandler = null;
+  }
+
+  function armFirstGestureAutoplay() {
+    if (pendingGestureHandler || userToggled || isPlaying || !settings.autoplay) return;
+    pendingGestureHandler = (e) => {
+      if (userToggled || isPlaying) {
+        removeGestureListeners();
+        return;
+      }
+      if (e && e.target && btn.contains(e.target)) {
+        return;
+      }
+      startMusic(true);
+    };
+    document.addEventListener('click', pendingGestureHandler, true);
+    document.addEventListener('touchend', pendingGestureHandler, true);
+    document.addEventListener('keydown', pendingGestureHandler, true);
   }
 
   function updateButtonUi() {
@@ -1642,7 +1688,7 @@ function initMusicPlayer(config) {
       audioCtx = new AudioCtx();
     }
     if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
+      audioCtx.resume().catch(() => {});
     }
 
     stopAmbientSynth();
@@ -1707,7 +1753,57 @@ function initMusicPlayer(config) {
     }, 4000);
   }
 
+  async function startMusic(isAuto = false) {
+    if (isStarting || isPlaying) return;
+    isStarting = true;
+    try {
+      if (useExternalAudio && audioEl) {
+        try {
+          await audioEl.play();
+          isPlaying = true;
+          removeGestureListeners();
+          updateButtonUi();
+          return;
+        } catch (err) {
+          if (err && err.name === 'NotAllowedError') {
+            isPlaying = false;
+            updateButtonUi();
+            if (!userToggled) {
+              armFirstGestureAutoplay();
+            }
+            return;
+          }
+          useExternalAudio = false;
+        }
+      }
+
+      isPlaying = true;
+      startAmbientSynth();
+      if (isAuto && audioCtx && audioCtx.state === 'suspended') {
+        try {
+          await audioCtx.resume();
+        } catch {}
+        if (audioCtx.state === 'suspended') {
+          isPlaying = false;
+          stopAmbientSynth();
+          updateButtonUi();
+          if (!userToggled) {
+            armFirstGestureAutoplay();
+          }
+          return;
+        }
+      }
+      removeGestureListeners();
+      updateButtonUi();
+    } finally {
+      isStarting = false;
+    }
+  }
+
   async function toggleMusic() {
+    userToggled = true;
+    removeGestureListeners();
+
     if (isPlaying) {
       isPlaying = false;
       if (audioEl && !audioEl.paused) {
@@ -1718,20 +1814,19 @@ function initMusicPlayer(config) {
       return;
     }
 
-    isPlaying = true;
-    updateButtonUi();
-
-    if (useExternalAudio && audioEl) {
-      try {
-        await audioEl.play();
-        return;
-      } catch {
-        useExternalAudio = false;
-      }
-    }
-    startAmbientSynth();
+    await startMusic(false);
   }
 
   btn.addEventListener('click', toggleMusic);
   updateButtonUi();
+  if (settings.autoplay) {
+    startMusic(true);
+    if (useExternalAudio && audioEl && audioEl.readyState < 2) {
+      audioEl.addEventListener('canplay', () => {
+        if (!isPlaying && !userToggled && settings.autoplay) {
+          startMusic(true);
+        }
+      }, { once: true });
+    }
+  }
 }

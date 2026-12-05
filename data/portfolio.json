@@ -17,7 +17,7 @@
     "resumeFileName": "Haris-Aniruth-Resume.pdf"
   },
   "music": {
-    "enabled": false,
+    "enabled": true,
     "title": "Portfolio Theme",
     "src": "assets/audio/theme.mp3",
     "volume": 45
@@ -796,6 +796,7 @@
     "linkedinLabel": "linkedin.com/in/aniruth17",
     "githubUrl": "https://github.com/Aniruthgithu",
     "githubLabel": "github.com/Aniruthgithu",
+    "phone": "83300370670",
     "roles": "Java Developer · AI Software Developer · Freelancer",
     "position": "Joint Secretary, BRIGITZ Association of IT",
     "college": "St. Xavier's Catholic College of Engineering",

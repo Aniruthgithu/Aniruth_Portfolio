@@ -2,7 +2,7 @@ const path = require('path');
 const { loadMediaFile } = require('./_lib/store');
 
 const SAFE_MEDIA_PATH =
-  /^(?:assets\/images\/(?:gallery\/)?[a-zA-Z0-9._-]+\.(?:jpg|jpeg|png|webp|gif)|assets\/resume\/[a-zA-Z0-9._-]+\.(?:pdf|doc|docx))$/;
+  /^(?:assets\/images\/(?:gallery\/)?[a-zA-Z0-9._-]+\.(?:jpg|jpeg|png|webp|gif)|assets\/resume\/[a-zA-Z0-9._-]+\.(?:pdf|doc|docx)|assets\/audio\/[a-zA-Z0-9._-]+\.(?:mp3|wav|ogg|m4a|aac|webm))$/;
 
 const CONTENT_TYPES = {
   '.jpg': 'image/jpeg',
@@ -12,7 +12,13 @@ const CONTENT_TYPES = {
   '.gif': 'image/gif',
   '.pdf': 'application/pdf',
   '.doc': 'application/msword',
-  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  '.mp3': 'audio/mpeg',
+  '.wav': 'audio/wav',
+  '.ogg': 'audio/ogg',
+  '.m4a': 'audio/mp4',
+  '.aac': 'audio/aac',
+  '.webm': 'audio/webm'
 };
 
 module.exports = async function handler(req, res) {
